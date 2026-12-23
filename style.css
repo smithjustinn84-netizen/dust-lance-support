@@ -143,16 +143,18 @@ footer { padding: 34px var(--edge) 44px; background: var(--ink); font-size: 1rem
 .team h2 { margin-top: 18px; font-size: 3.25rem; }
 .role { margin: 6px 0 14px; font: 700 1.4rem/1.15 "Barlow Condensed", sans-serif; }
 .human { display: grid; gap: 28px; padding: 80px var(--edge); background: var(--slate); }
-.human svg { width: min(56vw, 240px); color: var(--gold); }
+.human img { width: min(64vw, 300px); }
 .human h2 { font-size: clamp(3.25rem, 9vw, 6.5rem); line-height: .9; }
 .human .role { margin-top: 12px; font-size: 1.7rem; }
 .human .said { margin-top: 16px; font-weight: 600; }
-@media (min-width: 760px) { .human { grid-template-columns: 260px 1fr; gap: 60px; align-items: center; } }
+@media (min-width: 760px) { .human:has(img) { grid-template-columns: 300px 1fr; gap: 60px; align-items: center; } }
 .gripes { padding: 88px var(--edge); }
 .gripes dl { display: grid; gap: 34px 60px; margin: 44px 0 0; }
 .gripes dt { font: 700 1.7rem/1.15 "Barlow Condensed", sans-serif; text-wrap: balance; }
 .gripes dd { margin: 8px 0 0; max-width: 48ch; }
-.gripes .plain { margin: 52px 0 26px; }
+.gripes .plain { margin-top: 52px; }
+.gripes .last { max-width: none; margin-top: 64px; color: var(--gold); font: 800 clamp(2.75rem, 7.5vw, 6rem)/.95 "Barlow Condensed", sans-serif; text-wrap: balance; }
+.gripes .exit { margin: 14px 0 30px; }
 @media (min-width: 760px) { .gripes dl { grid-template-columns: 1fr 1fr; } }
 
 /* Playing guide */

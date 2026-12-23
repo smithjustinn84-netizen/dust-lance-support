@@ -7,7 +7,7 @@ Found a problem in the game? [Report it here](https://github.com/smithjustinn84-
 
 ## Changing the styles
 
-Browsers keep `style.css` for ten minutes. When you change it, raise the number in `style.css?v=3` on every page, so nobody sees a new page with the old styles.
+Browsers keep `style.css` for ten minutes. When you change it, raise the number in `style.css?v=4` on every page, so nobody sees a new page with the old styles.
 
 ## Beta signups
 
