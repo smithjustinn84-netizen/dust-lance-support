@@ -31,8 +31,11 @@ a { color: inherit; text-underline-offset: .2em; }
 .bar nav { display: flex; gap: clamp(14px, 3vw, 30px); font-weight: 600; }
 .bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .bar nav a:hover, .bar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+@media (max-width: 559px) { .bar .wide { display: none; } }
+.bar nav, .home { white-space: nowrap; }
 .home { gap: 10px; font: 800 1.5rem/1 "Barlow Condensed", sans-serif; }
 .home img { width: 34px; }
+@media (max-width: 429px) { .bar { gap: 10px; } .bar nav { font-size: 1rem; } .home { font-size: 1.25rem; } .home img { width: 26px; } }
 
 .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: var(--gold); color: var(--ink); font: 700 1.3rem/1 "Barlow Condensed", sans-serif; text-decoration: none; }
 .button:hover { background: #ffd07c; }
@@ -43,7 +46,17 @@ a { color: inherit; text-underline-offset: .2em; }
 .hero-words { padding: 28px var(--edge) 64px; }
 .hero h1 { font-size: clamp(4.5rem, 11vw, 8.5rem); line-height: .82; letter-spacing: -.01em; }
 .hero p { margin: 22px 0 26px; max-width: 34ch; font-size: 1.3rem; line-height: 1.4; }
-.hero .when { margin: 18px 0 0; font-size: 1.05rem; }
+.signup { max-width: 480px; scroll-margin-top: 40vh; }
+.signup label { display: block; margin-bottom: 10px; font-weight: 600; }
+.signup-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.signup input[type="email"] { flex: 1 1 210px; min-width: 0; min-height: 52px; padding: 0 16px; border: 2px solid var(--salt); border-radius: 10px; background: var(--salt); color: var(--ink); font: 400 1.125rem/1 Barlow, sans-serif; }
+.signup input::placeholder { color: #6d5c66; opacity: 1; }
+.signup button { flex: 0 0 auto; border: 0; cursor: pointer; }
+@media (max-width: 479px) { .signup .signup-row > input[type="email"], .signup .signup-row > .button { flex: 1 0 100%; justify-content: center; } }
+.signup button:disabled { opacity: .7; cursor: default; }
+.hero .signup .fine { margin: 14px 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.45; }
+.reply { display: block; width: min(100%, 480px); height: 290px; border: 0; border-radius: 10px; background: #fff; }
+[hidden] { display: none !important; }
 @media (min-width: 1200px) {
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, var(--rock) 12%, #2b1426d9 30%, transparent 58%); }
   .hero > img { object-position: 50% 30%; }
@@ -75,6 +88,13 @@ a { color: inherit; text-underline-offset: .2em; }
 .crew .said { margin-top: 8px; font-weight: 600; }
 @media (min-width: 900px) { .crew ul { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
 
+/* The radio story */
+.story { display: grid; gap: 40px; padding: 88px var(--edge); background: var(--slate); }
+.story img { width: min(100%, 390px); margin: 0 auto; border-radius: 14px; }
+.story-words { display: grid; align-content: center; gap: 22px; }
+@media (min-width: 900px) { .story { grid-template-columns: 390px 1fr; } }
+@media (max-width: 899px) { .story-words { order: -1; } }
+
 /* Screenshots */
 .shots { padding: 88px 0; background: var(--rock); }
 .shots h2 { padding: 0 var(--edge); }
@@ -101,12 +121,14 @@ a { color: inherit; text-underline-offset: .2em; }
 .next-in { display: grid; gap: 56px; }
 .next h2 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
 .next p { margin: 16px 0 24px; }
+.next .pair { display: flex; flex-wrap: wrap; gap: 12px; }
 .next ul { margin: 0 0 24px; padding-left: 1.2em; }
 .next .button { background: var(--ink); color: var(--salt); }
 .next .button:hover { background: #45233c; }
 .next :focus-visible { outline-color: var(--ink); }
 @media (min-width: 900px) { .next-in { grid-template-columns: 1fr 1fr; } }
 
+footer a { margin-left: 1em; }
 footer { padding: 34px var(--edge) 44px; background: var(--ink); font-size: 1rem; }
 
 /* Playing guide */
@@ -127,6 +149,10 @@ footer { padding: 34px var(--edge) 44px; background: var(--ink); font-size: 1rem
 .guide dl div { display: grid; gap: 2px 24px; padding: 13px 0; border-top: 2px solid #1c0d1826; }
 .guide dt { font-weight: 600; }
 .guide dd { margin: 0; }
+.leave { margin-top: 28px; }
+.leave input[type="email"] { border-color: var(--ink); background: #fff; }
+.leave .button { background: var(--ink); color: var(--salt); }
+.leave .button:hover { background: #45233c; }
 .pics { display: flex; flex-wrap: wrap; gap: 24px; margin: 30px 0 0; }
 .pics figure { flex: 0 1 250px; margin: 0; }
 .pics img { border-radius: 18px; }
