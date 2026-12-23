@@ -1,13 +1,8 @@
-# Dust Lance support
+# Dust Lance website
 
-Dust Lance is a mech strategy game for iPhone and iPad.
+The website for Dust Lance, a mech strategy game for iPhone and iPad:
+https://smithjustinn84-netizen.github.io/dust-lance-support/
 
-## Get help or report a problem
+Found a problem in the game? [Report it here](https://github.com/smithjustinn84-netizen/dust-lance-support/issues/new).
 
-[Open an issue](https://github.com/smithjustinn84-netizen/dust-lance-support/issues/new) and tell us:
-
-- what happened, and what you expected
-- your device and iOS version
-- the battlefield you were on
-
-You need a free GitHub account to post. Issues are public, so please leave out personal details.
+The Barlow fonts are under the SIL Open Font License, in [fonts/OFL.txt](fonts/OFL.txt). The game's art and text are © 2026 Justin Smith.

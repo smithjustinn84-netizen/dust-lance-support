@@ -1,0 +1,141 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-600.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(fonts/barlow-condensed-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(fonts/barlow-condensed-800.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --rock: #2b1426;    /* the shadowed cliff in the key art */
+  --slate: #14212a;   /* the game's panels */
+  --sand: #ea8b3e;    /* Switchback at noon */
+  --salt: #f8f4e5;
+  --gold: #ffbc46;
+  --ink: #1c0d18;
+  --edge: max(20px, calc((100vw - 1160px) / 2));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--rock); color: var(--salt); font: 400 1.125rem/1.55 Barlow, sans-serif; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+h3 { font-size: 1.75rem; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 5; padding: 10px 14px; background: var(--salt); color: var(--ink); }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px var(--edge); background: var(--ink); }
+.bar nav { display: flex; gap: clamp(14px, 3vw, 30px); font-weight: 600; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+.home { gap: 10px; font: 800 1.5rem/1 "Barlow Condensed", sans-serif; }
+.home img { width: 34px; }
+
+.button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: var(--gold); color: var(--ink); font: 700 1.3rem/1 "Barlow Condensed", sans-serif; text-decoration: none; }
+.button:hover { background: #ffd07c; }
+
+/* Opening picture. The title sits on the dark cliff at the lower left. */
+.hero { position: relative; }
+.hero > img { width: 100%; height: clamp(300px, 52vw, 760px); object-fit: cover; object-position: 62% 40%; }
+.hero-words { padding: 28px var(--edge) 64px; }
+.hero h1 { font-size: clamp(4.5rem, 11vw, 8.5rem); line-height: .82; letter-spacing: -.01em; }
+.hero p { margin: 22px 0 26px; max-width: 34ch; font-size: 1.3rem; line-height: 1.4; }
+.hero .when { margin: 18px 0 0; font-size: 1.05rem; }
+@media (min-width: 1200px) {
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, var(--rock) 12%, #2b1426d9 30%, transparent 58%); }
+  .hero > img { object-position: 50% 30%; }
+  .hero-words { position: absolute; z-index: 1; left: 0; bottom: 0; padding-bottom: 48px; }
+}
+
+/* The fight, with the game's own pause button working. */
+.fight { display: grid; gap: 44px; padding: 88px var(--edge); background: var(--slate); }
+.fight-words { display: grid; align-content: center; gap: 22px; }
+.phone { position: relative; width: min(100%, 330px); margin: 0 auto; border: 9px solid #05090c; border-radius: 40px; overflow: hidden; background: #05090c; box-shadow: 0 0 0 2px #4d626c; }
+.phone video { width: 100%; aspect-ratio: 640 / 1428; }
+.phone button { position: absolute; left: 28.7%; top: 91.8%; width: 42.6%; height: 7.8%; padding: 0; border: 0; border-radius: 9px; background: #35505e; color: var(--salt); font: 700 1.3rem/1 "Barlow Condensed", sans-serif; cursor: pointer; }
+.phone button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.phone button::before { content: ""; display: inline-block; width: 4px; height: 15px; margin-right: 9px; vertical-align: -1px; border: solid currentColor; border-width: 0 4px; }
+.phone button[aria-pressed="true"]::before { width: 0; height: 0; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; }
+.hits { display: grid; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; font-weight: 600; }
+.hits li { display: grid; grid-template-columns: 4.2em 1fr; align-items: center; gap: 12px; }
+.hits span { display: block; width: calc(var(--n) * 50%); padding: 7px 12px; background: var(--gold); color: var(--ink); border-radius: 0 8px 8px 0; font: 700 1.25rem/1 "Barlow Condensed", sans-serif; }
+@media (min-width: 900px) { .fight { grid-template-columns: 1fr 390px; } .phone { width: 350px; } }
+
+/* Crew */
+.crew { padding: 88px var(--edge) 0; background: var(--sand); color: var(--ink); }
+.crew ul { display: grid; gap: 56px; margin: 48px 0 0; padding: 0 0 72px; list-style: none; }
+.crew li { display: grid; grid-template-columns: 124px 1fr; gap: 4px 18px; align-items: end; }
+.crew .face { width: 124px; }
+.crew .mech { width: 170px; }
+.crew h3 { grid-column: 1 / -1; margin: 14px 0 8px; font-size: 2.5rem; }
+.crew p { grid-column: 1 / -1; }
+.crew .said { margin-top: 8px; font-weight: 600; }
+@media (min-width: 900px) { .crew ul { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
+
+/* Screenshots */
+.shots { padding: 88px 0; background: var(--rock); }
+.shots h2 { padding: 0 var(--edge); }
+.shots ul { display: flex; gap: 16px; margin: 36px 0 0; padding: 4px var(--edge) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--edge); list-style: none; }
+.shots li { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
+.shots img { width: 100%; border-radius: 14px; }
+
+/* The basin: one road in, a fork, one gate. */
+.basin { padding: 88px var(--edge); background: var(--slate); }
+.basin > p { margin-top: 18px; }
+.road { display: grid; gap: 14px; margin: 44px 0 0; padding: 0; list-style: none; }
+.road li { position: relative; display: grid; align-content: end; min-height: 230px; padding: 20px; overflow: hidden; background: var(--ink); }
+.road img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 0; }
+.road li::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(to top, #0f0a14f2 35%, transparent); }
+.road div { position: relative; z-index: 1; }
+.road p { margin-top: 6px; line-height: 1.4; }
+@media (min-width: 760px) {
+  .road { grid-template-columns: 1fr 1fr; }
+  .road .whole { grid-column: 1 / -1; min-height: 300px; }
+  .road .whole img { object-position: 75% 60%; }
+}
+
+.next { padding: 88px var(--edge); background: var(--sand); color: var(--ink); }
+.next-in { display: grid; gap: 56px; }
+.next h2 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
+.next p { margin: 16px 0 24px; }
+.next ul { margin: 0 0 24px; padding-left: 1.2em; }
+.next .button { background: var(--ink); color: var(--salt); }
+.next .button:hover { background: #45233c; }
+.next :focus-visible { outline-color: var(--ink); }
+@media (min-width: 900px) { .next-in { grid-template-columns: 1fr 1fr; } }
+
+footer { padding: 34px var(--edge) 44px; background: var(--ink); font-size: 1rem; }
+
+/* Playing guide */
+.guide { background: var(--salt); color: var(--ink); }
+.guide-top { padding: 64px var(--edge) 56px; background: var(--sand); }
+.guide-top h1 { font-size: clamp(3.5rem, 9vw, 6.5rem); line-height: .88; }
+.guide-top p { margin-top: 20px; font-size: 1.25rem; }
+.guide-in { display: grid; gap: 40px; padding: 40px var(--edge) 96px; }
+.toc ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide article { min-width: 0; }
+.guide section { padding-bottom: 60px; scroll-margin-top: 20px; }
+.guide h2 { font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: 18px; }
+.guide section p + p, .guide section p + dl { margin-top: 16px; }
+.guide ol { display: grid; gap: 16px; margin: 0; padding-left: 1.4em; max-width: 62ch; }
+.guide ol li::marker { font-weight: 600; }
+.guide dl { margin: 0; max-width: 700px; }
+.guide dl div { display: grid; gap: 2px 24px; padding: 13px 0; border-top: 2px solid #1c0d1826; }
+.guide dt { font-weight: 600; }
+.guide dd { margin: 0; }
+.pics { display: flex; flex-wrap: wrap; gap: 24px; margin: 30px 0 0; }
+.pics figure { flex: 0 1 250px; margin: 0; }
+.pics img { border-radius: 18px; }
+.pics figcaption { margin-top: 10px; font-size: 1rem; line-height: 1.4; }
+.guide .cal { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; margin-top: 26px; }
+@media (min-width: 640px) { .guide dl div { grid-template-columns: 190px 1fr; } }
+@media (min-width: 1000px) {
+  .guide-in { grid-template-columns: 210px 1fr; gap: 70px; padding-top: 64px; }
+  .toc ul { position: sticky; top: 24px; display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
