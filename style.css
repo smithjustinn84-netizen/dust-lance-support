@@ -32,6 +32,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .bar nav a:hover, .bar nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: .4em; }
 @media (max-width: 559px) { .bar .wide { display: none; } }
+@media (max-width: 759px) { .bar .wider { display: none; } }
 .bar nav, .home { white-space: nowrap; }
 .home { gap: 10px; font: 800 1.5rem/1 "Barlow Condensed", sans-serif; }
 .home img { width: 34px; }
@@ -128,8 +129,31 @@ a { color: inherit; text-underline-offset: .2em; }
 .next :focus-visible { outline-color: var(--ink); }
 @media (min-width: 900px) { .next-in { grid-template-columns: 1fr 1fr; } }
 
-footer a { margin-left: 1em; }
+footer a { display: inline-block; margin-left: 1em; }
 footer { padding: 34px var(--edge) 44px; background: var(--ink); font-size: 1rem; }
+
+/* Meet the team */
+.team-top { padding: 72px var(--edge) 64px; }
+.team-top h1 { font-size: clamp(3.75rem, 10vw, 8rem); line-height: .86; }
+.team-top p { margin-top: 20px; font-size: 1.4rem; }
+.team { padding-top: 64px; }
+.team ul { margin-top: 0; }
+.team li { display: block; }
+.team .mech { width: 220px; }
+.team h2 { margin-top: 18px; font-size: 3.25rem; }
+.role { margin: 6px 0 14px; font: 700 1.4rem/1.15 "Barlow Condensed", sans-serif; }
+.human { display: grid; gap: 28px; padding: 80px var(--edge); background: var(--slate); }
+.human svg { width: min(56vw, 240px); color: var(--gold); }
+.human h2 { font-size: clamp(3.25rem, 9vw, 6.5rem); line-height: .9; }
+.human .role { margin-top: 12px; font-size: 1.7rem; }
+.human .said { margin-top: 16px; font-weight: 600; }
+@media (min-width: 760px) { .human { grid-template-columns: 260px 1fr; gap: 60px; align-items: center; } }
+.gripes { padding: 88px var(--edge); }
+.gripes dl { display: grid; gap: 34px 60px; margin: 44px 0 0; }
+.gripes dt { font: 700 1.7rem/1.15 "Barlow Condensed", sans-serif; text-wrap: balance; }
+.gripes dd { margin: 8px 0 0; max-width: 48ch; }
+.gripes .plain { margin: 52px 0 26px; }
+@media (min-width: 760px) { .gripes dl { grid-template-columns: 1fr 1fr; } }
 
 /* Playing guide */
 .guide { background: var(--salt); color: var(--ink); }
