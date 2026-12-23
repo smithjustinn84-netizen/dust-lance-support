@@ -16,13 +16,18 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="bar">
   <a class="home" href="./"><img src="img/emblem.webp" alt="" width="174" height="144">Dust Lance</a>
-  <nav aria-label="Main"><a href="guide/">How to play</a><a class="wider" href="team/">Meet the team</a><a href="#help">Get help</a><a class="wide" href="#beta">Join the beta</a></nav>
+  <nav aria-label="Main">
+    <a href="guide/"><span>How to play</span><b>Guide</b></a>
+    <a href="team/"><span>Meet the team</span><b>Team</b></a>
+    <a href="#help"><span>Get help</span><b>Help</b></a>
+    <a href="#beta"><span>Join the beta</span><b>Beta</b></a>
+  </nav>
 </header>
 
 <main id="main">
@@ -30,17 +35,20 @@
   <img src="img/company.webp" alt="Three mechs running across a red desert at sunrise: a quick teal scout, a big orange heavy and a purple missile carrier" width="1962" height="801" fetchpriority="high">
   <div class="hero-words">
     <h1>Dust Lance</h1>
-    <p>Lead three mechs through short tactical fights. Pause, send your scout around the back, then watch the plan come together.</p>
-    <form class="signup" id="beta" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSc67uVXq_hlMqOMVRde1IKubWtR5mMOxLzL_DNHllC9BMAzVQ/formResponse">
+    <p>Command three mechs in real time. Pause, order Bull to draw fire, then send Kite behind the armor.</p>
+    <a class="watch" href="#battle">Watch the fight</a>
+    <div id="beta">
+    <form class="signup" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSc67uVXq_hlMqOMVRde1IKubWtR5mMOxLzL_DNHllC9BMAzVQ/formResponse">
       <label for="email">Test it early on iPhone or iPad</label>
       <div class="signup-row">
         <input id="email" name="entry.847928032" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required>
         <button class="button">Join the beta</button>
       </div>
       <input type="hidden" name="entry.595278182" value="Join">
-      <p class="fine">It’s free. When a test version is ready, Apple’s TestFlight will email your invitation. Your address is only used for the beta, and you need to be 13 or older. <a href="privacy/#beta">How it’s kept</a></p>
+      <p class="fine">It’s free. Ages 13 and up. We’ll use your email only for the beta. Invitations come through Apple’s TestFlight. <a href="privacy/#beta">Privacy and removal</a></p>
     </form>
     <iframe class="reply" name="reply" title="Reply to your beta signup" hidden></iframe>
+    </div>
   </div>
 </section>
 
@@ -48,22 +56,22 @@
   <div class="fight-words">
     <h2 id="fight">Pause whenever you like</h2>
     <p>This is a real fight at Switchback. Kite sprints up the right side while Bull takes the hits, then finishes the missile mech from behind.</p>
-    <p>Stop the clock, give all three pilots their orders, then set them moving together. The Pause button on this phone works too.</p>
+    <p>In the game, pause to give all three pilots orders. Resume to send them out together. <a href="guide/#first">Try the opening move</a>.</p>
     <p>Where you hit from matters as much as what you shoot.</p>
-    <ul class="hits">
+    <ul class="hits" aria-label="Damage by angle">
       <li>Front <span style="--n:1">1×</span></li>
       <li>Side <span style="--n:1.4">1.4×</span></li>
       <li>Rear <span style="--n:1.82">1.82×</span></li>
     </ul>
   </div>
-  <div class="phone">
-    <video id="film" muted loop playsinline preload="metadata" poster="img/fight.webp" width="640" height="1428" aria-label="A Dust Lance fight: Kite sprints around a red missile mech and destroys it from behind"><source src="img/fight.mp4" type="video/mp4"></video>
-    <button id="pause" type="button" aria-pressed="true">Resume</button>
+  <div class="phone" id="battle" tabindex="-1">
+    <video id="film" controls muted loop playsinline preload="metadata" poster="img/fight.webp" width="640" height="1428" aria-label="A Dust Lance fight: Kite sprints around a red missile mech and destroys it from behind"><source src="img/fight.mp4" type="video/mp4"></video>
+    <button id="pause" type="button" aria-controls="film" hidden>Play</button>
   </div>
 </section>
 
 <section class="crew" aria-labelledby="crew">
-  <h2 id="crew">Three pilots, three jobs</h2>
+  <h2 id="crew">Meet the Rangers</h2>
   <ul>
     <li>
       <img class="face" src="img/juno.webp" alt="Juno Reyes" width="288" height="288" loading="lazy">
@@ -100,19 +108,33 @@
 
 <section class="shots" aria-labelledby="shots">
   <h2 id="shots">From the field to the refit bay</h2>
+  <div class="gallery-nav" hidden>
+    <button type="button" aria-label="Previous screenshot" disabled>←</button>
+    <button type="button" aria-label="Next screenshot">→</button>
+  </div>
   <ul tabindex="0" aria-label="Screenshots, scroll sideways">
-    <li><img src="img/shot-01-hero.webp" alt="Command three mechs: a scout, a heavy and a siege mech fighting at Switchback" width="640" height="1391" loading="lazy"></li>
-    <li><img src="img/shot-02-flank.webp" alt="Get behind the armor: planning Kite’s route for a rear shot on a convoy" width="640" height="1391" loading="lazy"></li>
-    <li><img src="img/shot-03-boss.webp" alt="Bring down the Warlord: its front armor blocks 82% of damage" width="640" height="1391" loading="lazy"></li>
-    <li><img src="img/shot-04-plan.webp" alt="Pause, plan, strike: orders queued for all three mechs at Salt Kilns" width="640" height="1391" loading="lazy"></li>
-    <li><img src="img/shot-05-bay.webp" alt="Build your loadout: swapping guns and modules in the refit bay" width="640" height="1391" loading="lazy"></li>
-    <li><img src="img/shot-06-map.webp" alt="Choose your road: the map of Kestrel Basin" width="640" height="1391" loading="lazy"></li>
+    <li><a href="img/shot-01-hero.webp"><img src="img/shot-01-hero.webp" alt="Command three mechs: a scout, a heavy and a siege mech fighting at Switchback" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-02-flank.webp"><img src="img/shot-02-flank.webp" alt="Get behind the armor: planning Kite’s route for a rear shot on a convoy" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-03-boss.webp"><img src="img/shot-03-boss.webp" alt="Bring down the Warlord: its front armor blocks 82% of damage" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-04-plan.webp"><img src="img/shot-04-plan.webp" alt="Pause, plan, strike: orders queued for all three mechs at Salt Kilns" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-05-bay.webp"><img src="img/shot-05-bay.webp" alt="Build your loadout: swapping guns and modules in the refit bay" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-06-map.webp"><img src="img/shot-06-map.webp" alt="Choose your road: the map of Kestrel Basin" width="640" height="1391" loading="lazy"></a></li>
   </ul>
 </section>
 
+<dialog aria-label="Screenshot viewer">
+  <img src="img/shot-01-hero.webp" alt="" loading="lazy">
+  <div class="gallery-nav">
+    <button type="button" aria-label="Previous screenshot">←</button>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="Next screenshot">→</button>
+    <button type="button" aria-label="Close viewer" autofocus>×</button>
+  </div>
+</dialog>
+
 <section class="basin" aria-labelledby="basin">
   <h2 id="basin">Two roads to Iron Gate</h2>
-  <p>Six battlefields, each with its own job to do. The road you pick first changes the last fight.</p>
+  <p>Six battlefields, each with its own job to do. The road you pick first changes the last fight. <a href="guide/#sites">See tactics for each battlefield</a>.</p>
   <ul class="road">
     <li class="whole"><img src="img/site0.webp" alt="" loading="lazy"><div><h3>Switchback</h3><p>Break the blockade and get the company moving.</p></div></li>
     <li><img src="img/site1.webp" alt="" loading="lazy"><div><h3>Relay Ridge</h3><p>Split the lance to hold two relays. Go here first and the Gate’s artillery fires less often.</p></div></li>
@@ -148,28 +170,32 @@
 
 <footer>© 2026 Justin Smith. <a href="team/">Meet the team</a> <a href="#help">Get help</a> <a href="privacy/">Privacy policy</a></footer>
 
+<script src="gallery.js" defer></script>
 <script>
 const film = document.getElementById('film'), button = document.getElementById('pause');
+film.controls = false;
+button.hidden = false;
 let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show = () => {
-  button.textContent = film.paused ? 'Resume' : 'Pause';
-  button.setAttribute('aria-pressed', film.paused);
+  button.textContent = film.paused ? (film.currentTime ? 'Resume' : 'Play') : 'Pause';
+  button.classList.toggle('paused', film.paused);
 };
+show();
 film.addEventListener('play', show);
 film.addEventListener('pause', show);
 button.addEventListener('click', () => {
   stopped = !film.paused;
-  if (stopped) film.pause(); else film.play();
+  if (stopped) film.pause(); else film.play().catch(() => { film.controls = true; button.hidden = true; });
 });
 // Play only while it can be seen, and never after the visitor has paused it.
 new IntersectionObserver(([e]) => {
-  if (!e.isIntersecting) film.pause();
+  if (e.intersectionRatio < .35) film.pause();
   else if (!stopped) film.play().catch(() => {});
 }, { threshold: .35 }).observe(film);
 
 // Google's own answer appears here, so nobody is told they've joined unless the signup arrived.
 // Without this script the form still works, and the answer opens as a page.
-const signup = document.getElementById('beta'), reply = document.querySelector('.reply');
+const signup = document.querySelector('#beta form'), reply = document.querySelector('.reply');
 signup.target = 'reply';
 signup.action += '?embedded=true';
 signup.addEventListener('submit', () => {

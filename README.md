@@ -1,18 +1,32 @@
-# Dust Lance website
+# Dust Lance
 
-The website for Dust Lance, a mech strategy game for iPhone and iPad:
-https://smithjustinn84-netizen.github.io/dust-lance-support/
+[![Kite, Bull and Pike crossing Kestrel Basin](img/company.webp)](https://smithjustinn84-netizen.github.io/dust-lance-support/)
 
-Found a problem in the game? [Report it here](https://github.com/smithjustinn84-netizen/dust-lance-support/issues/new).
+Command three mechs in short, real-time battles on iPhone and iPad. Pause at Switchback, put Bull in the line of fire and send Kite around the ridge. When the enemy turns, Pike has a clear shot.
 
-## Changing the styles
+[Watch the fight](https://smithjustinn84-netizen.github.io/dust-lance-support/#battle) · [Join the TestFlight beta](https://smithjustinn84-netizen.github.io/dust-lance-support/#beta) · [Read the playing guide](https://smithjustinn84-netizen.github.io/dust-lance-support/guide/) · [Meet the team](https://smithjustinn84-netizen.github.io/dust-lance-support/team/)
 
-Browsers keep `style.css` for ten minutes. When you change it, raise the number in `style.css?v=4` on every page, so nobody sees a new page with the old styles.
+## Get help
 
-## Beta signups
+For private beta feedback, take a screenshot in the game and share it through TestFlight. For a public report, [check existing issues](https://github.com/smithjustinn84-netizen/dust-lance-support/issues) or [open an issue](https://github.com/smithjustinn84-netizen/dust-lance-support/issues/new). Include your device, OS version, battlefield, what you expected and what happened. Leave out personal details.
 
-The form on the home page, and the one on the privacy page that takes people off the list, both post to a Google Form called "Dust Lance beta". Answers are private to its owner: open it in Google Forms and look under Responses. The fields are `entry.847928032` (Email) and `entry.595278182` (Request, exactly `Join` or `Remove`). If you rename those choices or make a new form, update both pages.
+[Privacy policy and beta removal](https://smithjustinn84-netizen.github.io/dust-lance-support/privacy/#beta)
 
-Before you send TestFlight invitations, take out anyone whose latest request is Remove, and delete their earlier answers.
+## Work on the website
 
-The Barlow fonts are under the SIL Open Font License, in [fonts/OFL.txt](fonts/OFL.txt). The game's art and text are © 2026 Justin Smith.
+This repository contains the public site and issue tracker. GitHub Pages serves the files from `main` without a build step. A push to that branch publishes the site.
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local site](http://127.0.0.1:8000/). Check the home page, [guide](guide/index.html), [team](team/index.html) and [privacy page](privacy/index.html) at phone and desktop widths.
+
+- Keep the four headers in sync. When changing [style.css](style.css), bump the stylesheet query on all four pages to avoid stale cached styles.
+- Test Play, Pause and Resume in the Switchback clip. With reduced motion enabled the clip should wait for Play.
+- Swipe the screenshots, then open one and try the arrow keys and Escape. [gallery.js](gallery.js) enhances ordinary image links.
+- Check the beta and removal forms without submitting real addresses. Local previews use the live Google Form.
+
+## Maintain the beta list
+
+Both forms post to **Dust Lance beta** in Google Forms. The owner can review submissions under **Responses**. Keep the email field (`entry.847928032`) and request field (`entry.595278182`, exactly `Join` or `Remove`) in sync on the home and privacy pages. Keep responses private.
+
+Before sending TestFlight invitations, exclude anyone whose latest request was Remove and delete their earlier answers.
+
+Barlow is licensed under the [SIL Open Font License](fonts/OFL.txt). Game art and text © 2026 Justin Smith.
