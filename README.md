@@ -18,7 +18,8 @@ This repository contains the public site and issue tracker. GitHub Pages serves 
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local site](http://127.0.0.1:8000/). Check the home page, [guide](guide/index.html), [team](team/index.html) and [privacy page](privacy/index.html) at phone and desktop widths.
 
-- Keep the four headers in sync. When changing [style.css](style.css), bump the stylesheet query on all four pages to avoid stale cached styles.
+- Don't edit `guide/` here. It is made from the game's guide by `dust-lance-godot/guide/website.py` in the dustlance repository, with its own styles, and running that again replaces the folder.
+- Keep the headers of the other three pages in sync, and run that script after changing them. When changing [style.css](style.css), bump the stylesheet query on those three pages to avoid stale cached styles.
 - Test Play, Pause and Resume in the Switchback clip. With reduced motion enabled the clip should wait for Play.
 - Swipe the screenshots, then open one and try the arrow keys and Escape. [gallery.js](gallery.js) enhances ordinary image links.
 - Check the beta and removal forms without submitting real addresses. Local previews use the live Google Form.
