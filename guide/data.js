@@ -11,6 +11,8 @@ const GAME = {
    "x": -8.2,
    "y": 32.0,
    "move": "sprint",
+   "ability": "ripsaw",
+   "ultimate": "ghost",
    "skill": "Scan",
    "icon": "scan",
    "cooldown": 13.0,
@@ -26,6 +28,8 @@ const GAME = {
    "x": 0.0,
    "y": 28.5,
    "move": "taunt",
+   "ability": "harpoon",
+   "ultimate": "quake",
    "skill": "Guard",
    "icon": "guard",
    "cooldown": 15.0,
@@ -41,6 +45,8 @@ const GAME = {
    "x": 8.2,
    "y": 33.2,
    "move": "jump",
+   "ability": "longshot",
+   "ultimate": "starfall",
    "skill": "Salvo",
    "icon": "salvo",
    "cooldown": 13.0,
@@ -314,7 +320,7 @@ const GAME = {
    "name": "Firelink",
    "short": "Range",
    "cost": 16,
-   "copy": "Adds 4 m of range and sight. Abilities recharge 25% faster.",
+   "copy": "Adds 4 m of range and sight. Scan and Salvo recharge 25% faster.",
    "requires": ""
   },
   {
@@ -619,6 +625,18 @@ const GAME = {
      "skill": "Scan",
      "move": "sprint",
      "cooldown": 13.0,
+     "ability": {
+      "name": "Ripsaw",
+      "text": "Flies out and back. Every enemy in its way is hit twice, the second time from behind.",
+      "heat": 14.0,
+      "cooldown": 18.0
+     },
+     "ultimate": {
+      "name": "Ghost run",
+      "text": "Cuts from enemy to enemy. Nothing can hit a ghost.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Juno Reyes",
      "bio": "Used to race survey skiffs through this pass. Still owes Bull a windshield.",
      "quirk": "Daredevil",
@@ -634,6 +652,18 @@ const GAME = {
      "skill": "Guard",
      "move": "taunt",
      "cooldown": 15.0,
+     "ability": {
+      "name": "Harpoon",
+      "text": "Drags the first mech it meets to Bull and holds it. Stops a hauler.",
+      "heat": 16.0,
+      "cooldown": 22.0
+     },
+     "ultimate": {
+      "name": "Quake",
+      "text": "One stomp shakes the ground and stuns everyone near.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Idris Okafor",
      "bio": "Ran the night shift at a rescue yard. Counts every pilot back in before he eats.",
      "quirk": "Guardian",
@@ -649,6 +679,18 @@ const GAME = {
      "skill": "Salvo",
      "move": "jump",
      "cooldown": 13.0,
+     "ability": {
+      "name": "Longshot",
+      "text": "Goes through every enemy in the line. The farther away, the harder it hits.",
+      "heat": 26.0,
+      "cooldown": 26.0
+     },
+     "ultimate": {
+      "name": "Starfall",
+      "text": "Four volleys of rockets on every enemy at once.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Mei Sato",
      "bio": "Builds radios from enemy rangefinders. Keeps a notebook of every shot she’s missed.",
      "quirk": "Gunsmith",
@@ -672,6 +714,18 @@ const GAME = {
      "skill": "Scan",
      "move": "sprint",
      "cooldown": 13.0,
+     "ability": {
+      "name": "Lifeline",
+      "text": "A cable repairs the most damaged pilot, wherever they are.",
+      "heat": 16.0,
+      "cooldown": 24.0
+     },
+     "ultimate": {
+      "name": "Double shift",
+      "text": "Repairs and cools everyone, and doubles their rate of fire.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Tess Varga",
      "bio": "Drove tower cranes until the towers stopped going up. Still hums while she lifts.",
      "quirk": "",
@@ -687,6 +741,18 @@ const GAME = {
      "skill": "Guard",
      "move": "taunt",
      "cooldown": 15.0,
+     "ability": {
+      "name": "Magnet",
+      "text": "Drags every enemy around in and holds them there.",
+      "heat": 18.0,
+      "cooldown": 24.0
+     },
+     "ultimate": {
+      "name": "Floodgate",
+      "text": "A wave rolls up the field and carries every enemy back.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Anton Bell",
      "bio": "Built flood barriers on the coast. Says enemy fire is only weather.",
      "quirk": "",
@@ -702,6 +768,18 @@ const GAME = {
      "skill": "Salvo",
      "move": "jump",
      "cooldown": 13.0,
+     "ability": {
+      "name": "Chain lightning",
+      "text": "Jumps from enemy to enemy and delays their fire.",
+      "heat": 22.0,
+      "cooldown": 22.0
+     },
+     "ultimate": {
+      "name": "Thunderhead",
+      "text": "A storm strikes every enemy, again and again.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
      "who": "Noor Haddad",
      "bio": "Surveyed this basin for the railway. Knows every ridge to the nearest meter.",
      "quirk": "",
@@ -721,6 +799,18 @@ const GAME = {
    "skill": "Charge",
    "move": "jump",
    "cooldown": 11.0,
+   "ability": {
+    "name": "Whirlwind",
+    "text": "Spins into the nearest enemies and cuts everyone around her. She is braced until it ends.",
+    "heat": 18.0,
+    "cooldown": 20.0
+   },
+   "ultimate": {
+    "name": "Last stand",
+    "text": "Draws all fire and can’t be knocked out. She fires twice as fast, and every hit repairs her.",
+    "heat": 50.0,
+    "cooldown": 110.0
+   },
    "who": "Renata Duarte",
    "bio": "The fourth Ranger. Held Iron Gate alone for two years. Cal rebuilt her a frame that points the right way.",
    "quirk": "Headstrong",
@@ -772,32 +862,47 @@ const GAME = {
  ],
  "calls": [
   {
-   "id": "strike",
-   "name": "Airstrike",
-   "short": "STRIKE",
-   "copy": "Four bombs in a lane. They hit every enemy in it, whichever way it faces.",
-   "aim": "Tap where the bombs should land.",
-   "go": "Release to call the gunship · %d in the lane",
+   "id": "burst",
+   "role": "",
+   "name": "Burst",
+   "short": "BURST",
+   "copy": "All three fire twice as fast. It builds heat, and a pilot at 100% shuts down.",
+   "aim": "",
+   "go": "",
    "need": 0,
    "unit": "",
    "feat": ""
   },
   {
+   "id": "strike",
+   "role": "crowd",
+   "name": "Airstrike",
+   "short": "STRIKE",
+   "copy": "Four bombs in a lane. The more enemies it catches, the harder they hit.",
+   "aim": "Tap where the bombs should land.",
+   "go": "Release to bomb · %d in the lane",
+   "need": 1,
+   "unit": "win",
+   "feat": "Win your first contract"
+  },
+  {
    "id": "smoke",
+   "role": "crowd",
    "name": "Smoke screen",
    "short": "SMOKE",
-   "copy": "A cloud that hides pilots from aimed fire. Artillery still hurts.",
+   "copy": "A cloud that hides pilots and blinds enemies inside it. Artillery still hurts.",
    "aim": "Tap where the smoke should rise.",
-   "go": "Release for smoke · Pilots inside: %d",
+   "go": "Release for smoke · Machines inside: %d",
    "need": 3,
    "unit": "clean wins",
    "feat": "Win 3 contracts in a row with nobody ejected"
   },
   {
    "id": "emp",
+   "role": "crowd",
    "name": "EMP",
    "short": "EMP",
-   "copy": "Freezes enemies. They can’t turn, walk or fire. Get behind them.",
+   "copy": "Freezes a wide area. Enemies can’t turn, walk or fire. Get behind them.",
    "aim": "Tap where the EMP should hit.",
    "go": "Release to freeze · Enemies inside: %d",
    "need": 40,
@@ -806,6 +911,7 @@ const GAME = {
   },
   {
    "id": "supply",
+   "role": "",
    "name": "Supply drop",
    "short": "SUPPLY",
    "copy": "A crate with parts, and room for one more field drop. Pip fetches it.",
@@ -817,6 +923,7 @@ const GAME = {
   },
   {
    "id": "swarm",
+   "role": "boss",
    "name": "Nano swarm",
    "short": "SWARM",
    "copy": "Tiny drones cling to your pilots and mend their hull while they fight on.",
@@ -828,9 +935,10 @@ const GAME = {
   },
   {
    "id": "ward",
+   "role": "boss",
    "name": "Energy shield",
    "short": "SHIELD",
-   "copy": "A bubble that stops shots from outside, even artillery, until it has soaked up its limit.",
+   "copy": "A bubble that stops shots from outside until it has soaked up its limit. Artillery and big targets hardly wear it down.",
    "aim": "Tap where the shield should stand.",
    "go": "Release to raise it · Pilots inside: %d",
    "need": 1,
@@ -839,9 +947,10 @@ const GAME = {
   },
   {
    "id": "orbital",
+   "role": "boss",
    "name": "Orbital strike",
    "short": "ORBITAL",
-   "copy": "A beam that burns one spot. Whoever stays in it overheats and shuts down.",
+   "copy": "A beam that burns one spot and melts big targets. Whoever stays in it overheats and shuts down.",
    "aim": "Tap where the beam should burn.",
    "go": "Release to fire · Enemies inside: %d",
    "need": 2,
@@ -849,6 +958,11 @@ const GAME = {
    "feat": "Win Iron Gate twice"
   }
  ],
+ "roles": {
+  "crowd": "Best against crowds",
+  "boss": "Best against bosses",
+  "": "Good in any fight"
+ },
  "doctrines": [
   {
    "id": "objective",
@@ -961,24 +1075,24 @@ const GAME = {
    "damage": 100
   },
   {
-   "hull": 116,
+   "hull": 117,
    "damage": 108
   },
   {
-   "hull": 132,
-   "damage": 115
+   "hull": 135,
+   "damage": 116
   },
   {
-   "hull": 148,
-   "damage": 122
+   "hull": 152,
+   "damage": 123
   },
   {
-   "hull": 164,
-   "damage": 128
+   "hull": 170,
+   "damage": 130
   },
   {
-   "hull": 180,
-   "damage": 134
+   "hull": 187,
+   "damage": 137
   }
  ],
  "contracts": [
