@@ -1000,75 +1000,6 @@ const GAME = {
    "copy": "Each pilot finishes off the weakest enemy in range."
   }
  ],
- "sites": [
-  {
-   "x": 50.0,
-   "y": 86.0,
-   "facility": "Rook depot",
-   "effect": "Field drops cost 1 part less"
-  },
-  {
-   "x": 24.0,
-   "y": 63.0,
-   "facility": "Signal tower",
-   "effect": "Kite scans for 8s instead of 5s"
-  },
-  {
-   "x": 76.0,
-   "y": 63.0,
-   "facility": "Fuel station",
-   "effect": "Sprint recharges in 7s instead of 11s"
-  },
-  {
-   "x": 24.0,
-   "y": 35.0,
-   "facility": "Heat exchanger",
-   "effect": "Sprint costs 10 heat instead of 20"
-  },
-  {
-   "x": 76.0,
-   "y": 35.0,
-   "facility": "Motor pool",
-   "effect": "Mule starts with 25% more hull"
-  },
-  {
-   "x": 50.0,
-   "y": 12.0,
-   "facility": "Iron Gate",
-   "effect": "Break through to the next patrol"
-  }
- ],
- "links": [
-  [
-   0,
-   1
-  ],
-  [
-   0,
-   2
-  ],
-  [
-   1,
-   3
-  ],
-  [
-   2,
-   4
-  ],
-  [
-   3,
-   5
-  ],
-  [
-   4,
-   5
-  ]
- ],
- "advantage": [
-  "",
-  "Gate artillery fires every 11s instead of 7s",
-  "One less scout in the Warlord’s escort"
- ],
  "growth": [
   {
    "hull": 100,
@@ -1095,1453 +1026,4256 @@ const GAME = {
    "damage": 137
   }
  ],
- "contracts": [
-  {
-   "name": "Switchback",
-   "goal": "Break the blockade",
-   "type": "clear",
-   "pay": 9,
-   "bonus": 4,
-   "condition": "Land three flank or rear shots",
-   "accent": "#ffb544",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     23.7,
-     30.3
-    ],
-    [
-     "heavy",
-     50.0,
-     33.1
-    ],
-    [
-     "siege",
-     75.7,
-     24.3
-    ]
-   ],
-   "gun": [
-    "e2",
-    "needle",
-    12.0
-   ],
-   "waves": [
+ "planets": {
+  "kestrel": {
+   "name": "Kestrel",
+   "map": "Kestrel Basin",
+   "sites": [
     {
-     "at": 10.0,
-     "foes": [
-      [
-       "scout",
-       20.7,
-       19.8
-      ],
-      [
-       "heavy",
-       71.0,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     17.4,
-     52.6
-    ],
-    [
-     67.7,
-     36.2
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    17.1,
-    37.7
-   ]
-  },
-  {
-   "name": "Relay Ridge",
-   "goal": "Hold both relays",
-   "type": "link",
-   "pay": 10,
-   "bonus": 5,
-   "condition": "Link both in under 45s",
-   "accent": "#69dacb",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "turret",
-     50.0,
-     27.3
-    ],
-    [
-     "scout",
-     74.0,
-     43.7
-    ],
-    [
-     "heavy",
-     35.0,
-     36.2
-    ]
-   ],
-   "gun": [
-    "e1",
-    "viper",
-    10.0
-   ],
-   "waves": [
-    {
-     "at": 8.0,
-     "foes": [
-      [
-       "scout",
-       14.1,
-       21.3
-      ],
-      [
-       "scout",
-       85.9,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "at": 7.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       26.0,
-       19.8
-      ],
-      [
-       "scout",
-       82.9,
-       19.8
-      ]
-     ]
+     "id": 0,
+     "name": "Switchback",
+     "x": 50.0,
+     "y": 86.0,
+     "effect": "Field drops cost 1 part less"
     },
     {
-     "at": 18.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       76.9,
-       19.8
-      ],
-      [
-       "scout",
-       17.1,
-       19.8
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     32.0,
-     48.2
-    ],
-    [
-     82.3,
-     43.7
-    ]
-   ],
-   "relays": [
-    [
-     18.6,
-     36.4
-    ],
-    [
-     79.9,
-     33.5
-    ]
-   ],
-   "cache": []
-  },
-  {
-   "name": "The Long Cut",
-   "goal": "Protect the crawler",
-   "type": "defend",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Keep Mule above 75% hull",
-   "accent": "#fca452",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     20.1,
-     34.7
-    ],
-    [
-     "scout",
-     79.9,
-     31.7
-    ],
-    [
-     "heavy",
-     56.0,
-     28.8
-    ]
-   ],
-   "gun": [
-    "e4",
-    "tempest",
-    25.0
-   ],
-   "waves": [
-    {
-     "at": 11.0,
-     "foes": [
-      [
-       "scout",
-       41.0,
-       24.3
-      ],
-      [
-       "siege",
-       14.1,
-       19.1
-      ],
-      [
-       "heavy",
-       79.9,
-       18.3
-      ]
-     ]
+     "id": 1,
+     "name": "Relay Ridge",
+     "x": 24.0,
+     "y": 63.0,
+     "effect": "Kite scans for 8s instead of 5s"
     },
     {
-     "at": 26.0,
-     "foes": [
-      [
-       "scout",
-       87.4,
-       57.1
-      ],
-      [
-       "heavy",
-       50.0,
-       27.3
-      ],
-      [
-       "scout",
-       12.6,
-       58.6
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     18.6,
-     60.1
-    ],
-    [
-     59.9,
-     52.6
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    74.0,
-    45.9
-   ]
-  },
-  {
-   "name": "Salt Kilns",
-   "goal": "Silence the jammers",
-   "type": "jam",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Field clear in under 45s with no ejections",
-   "accent": "#9be8e1",
-   "mortar": 8.0,
-   "enemies": [
-    [
-     "jammer",
-     20.1,
-     26.5
-    ],
-    [
-     "jammer",
-     79.6,
-     27.3
-    ],
-    [
-     "heavy",
-     57.5,
-     38.5
-    ],
-    [
-     "scout",
-     23.1,
-     40.7
-    ],
-    [
-     "siege",
-     56.0,
-     19.8
-    ]
-   ],
-   "gun": [
-    "e0",
-    "arc",
-    17.0
-   ],
-   "waves": [],
-   "pushes": [
-    {
-     "at": 2.0,
-     "lull": 9.0,
-     "foes": [
-      [
-       "scout",
-       82.9,
-       22.8
-      ],
-      [
-       "scout",
-       17.1,
-       24.3
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     56.0,
-     49.6
-    ],
-    [
-     14.1,
-     40.7
-    ]
-   ],
-   "relays": [],
-   "cache": []
-  },
-  {
-   "name": "Red Divide",
-   "goal": "Stop the convoy",
-   "type": "convoy",
-   "pay": 14,
-   "bonus": 7,
-   "condition": "Stop both haulers in under 30s",
-   "accent": "#ef8458",
-   "mortar": 12.0,
-   "enemies": [
-    [
-     "heavy",
-     50.0,
-     39.2
-    ],
-    [
-     "scout",
-     20.1,
-     40.7
-    ],
-    [
-     "turret",
-     74.0,
-     24.3
-    ],
-    [
-     "scout",
-     32.0,
-     27.3
-    ],
-    [
-     "hauler",
-     16.2,
-     19.1
-    ]
-   ],
-   "gun": [
-    "e1",
-    "fang",
-    11.0
-   ],
-   "waves": [
-    {
-     "at": 12.0,
-     "foes": [
-      [
-       "heavy",
-       76.9,
-       31.7
-      ],
-      [
-       "scout",
-       17.1,
-       21.3
-      ],
-      [
-       "hauler",
-       83.8,
-       19.1
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     30.8,
-     31.7
-    ],
-    [
-     69.2,
-     31.7
-    ],
-    [
-     50.0,
-     52.3
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    20.1,
-    52.6
-   ]
-  },
-  {
-   "name": "Iron Gate",
-   "goal": "Destroy the Warlord",
-   "type": "boss",
-   "pay": 20,
-   "bonus": 8,
-   "condition": "No ejections · Retreats allowed",
-   "accent": "#f37b54",
-   "mortar": 7.0,
-   "enemies": [
-    [
-     "warlord",
-     50.0,
-     30.3
-    ],
-    [
-     "turret",
-     18.0,
-     27.3
-    ],
-    [
-     "turret",
-     82.0,
-     27.3
-    ]
-   ],
-   "gun": [
-    "e0",
-    "crown",
-    0.0
-   ],
-   "waves": [],
-   "pushes": [
-    {
-     "at": 1.0,
-     "lull": 8.0,
-     "foes": [
-      [
-       "scout",
-       23.1,
-       21.3
-      ],
-      [
-       "scout",
-       76.9,
-       21.3
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     20.1,
-     55.6
-    ],
-    [
-     65.0,
-     34.7
-    ]
-   ],
-   "relays": [],
-   "cache": []
-  },
-  {
-   "name": "Switchback",
-   "goal": "Break the blockade",
-   "type": "clear",
-   "pay": 9,
-   "bonus": 4,
-   "condition": "Land three flank or rear shots",
-   "accent": "#ffb544",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     76.3,
-     30.3
-    ],
-    [
-     "heavy",
-     50.0,
-     33.1
-    ],
-    [
-     "siege",
-     24.3,
-     24.3
-    ],
-    [
-     "turret",
-     79.9,
-     21.3
-    ]
-   ],
-   "gun": [
-    "e2",
-    "needle",
-    12.0
-   ],
-   "waves": [
-    {
-     "at": 10.0,
-     "foes": [
-      [
-       "scout",
-       79.3,
-       19.8
-      ],
-      [
-       "heavy",
-       29.0,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     80.2,
-     59.2
-    ],
-    [
-     32.3,
-     36.2
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    82.9,
-    37.7
-   ]
-  },
-  {
-   "name": "Relay Ridge",
-   "goal": "Hold both relays",
-   "type": "link",
-   "pay": 10,
-   "bonus": 5,
-   "condition": "Link both in under 45s",
-   "accent": "#69dacb",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "turret",
-     50.0,
-     27.3
-    ],
-    [
-     "scout",
-     26.0,
-     43.7
-    ],
-    [
-     "heavy",
-     65.0,
-     36.2
-    ]
-   ],
-   "gun": [
-    "e1",
-    "viper",
-    10.0
-   ],
-   "waves": [
-    {
-     "at": 8.0,
-     "foes": [
-      [
-       "heavy",
-       85.9,
-       21.3
-      ],
-      [
-       "scout",
-       14.1,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "at": 7.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       74.0,
-       19.8
-      ],
-      [
-       "scout",
-       17.1,
-       19.8
-      ]
-     ]
+     "id": 2,
+     "name": "The Long Cut",
+     "x": 76.0,
+     "y": 63.0,
+     "effect": "Sprint recharges in 7s instead of 11s"
     },
     {
-     "at": 18.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       23.1,
-       19.8
-      ],
-      [
-       "scout",
-       82.9,
-       19.8
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     68.0,
-     48.2
-    ],
-    [
-     17.7,
-     43.7
-    ]
-   ],
-   "relays": [
-    [
-     20.1,
-     33.5
-    ],
-    [
-     81.4,
-     36.4
-    ]
-   ],
-   "cache": []
-  },
-  {
-   "name": "The Long Cut",
-   "goal": "Protect the crawler",
-   "type": "defend",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Keep Mule above 75% hull",
-   "accent": "#fca452",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     79.9,
-     34.7
-    ],
-    [
-     "scout",
-     20.1,
-     31.7
-    ],
-    [
-     "heavy",
-     44.0,
-     28.8
-    ]
-   ],
-   "gun": [
-    "e4",
-    "tempest",
-    25.0
-   ],
-   "waves": [
-    {
-     "at": 11.0,
-     "foes": [
-      [
-       "scout",
-       59.0,
-       24.3
-      ],
-      [
-       "siege",
-       85.9,
-       19.1
-      ],
-      [
-       "heavy",
-       20.1,
-       18.3
-      ]
-     ]
+     "id": 3,
+     "name": "Salt Kilns",
+     "x": 24.0,
+     "y": 35.0,
+     "effect": "Sprint costs 10 heat instead of 20"
     },
     {
-     "at": 26.0,
-     "foes": [
-      [
-       "scout",
-       12.6,
-       57.1
-      ],
-      [
-       "siege",
-       50.0,
-       24.3
-      ],
-      [
-       "scout",
-       87.4,
-       58.6
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     81.4,
-     60.1
-    ],
-    [
-     40.1,
-     52.6
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    26.0,
-    45.9
-   ]
-  },
-  {
-   "name": "Salt Kilns",
-   "goal": "Silence the jammers",
-   "type": "jam",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Field clear in under 45s with no ejections",
-   "accent": "#9be8e1",
-   "mortar": 8.0,
-   "enemies": [
-    [
-     "jammer",
-     79.9,
-     26.5
-    ],
-    [
-     "jammer",
-     20.4,
-     27.3
-    ],
-    [
-     "heavy",
-     42.5,
-     38.5
-    ],
-    [
-     "scout",
-     76.9,
-     40.7
-    ],
-    [
-     "siege",
-     44.0,
-     19.8
-    ]
-   ],
-   "gun": [
-    "e0",
-    "arc",
-    17.0
-   ],
-   "waves": [],
-   "pushes": [
-    {
-     "at": 2.0,
-     "lull": 9.0,
-     "foes": [
-      [
-       "heavy",
-       68.0,
-       21.3
-      ],
-      [
-       "scout",
-       82.9,
-       24.3
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     44.0,
-     49.6
-    ],
-    [
-     85.9,
-     40.7
-    ]
-   ],
-   "relays": [],
-   "cache": []
-  },
-  {
-   "name": "Red Divide",
-   "goal": "Stop the convoy",
-   "type": "convoy",
-   "pay": 14,
-   "bonus": 7,
-   "condition": "Stop both haulers in under 30s",
-   "accent": "#ef8458",
-   "mortar": 12.0,
-   "enemies": [
-    [
-     "heavy",
-     50.0,
-     39.2
-    ],
-    [
-     "scout",
-     79.9,
-     40.7
-    ],
-    [
-     "turret",
-     26.0,
-     24.3
-    ],
-    [
-     "scout",
-     68.0,
-     27.3
-    ],
-    [
-     "hauler",
-     83.8,
-     19.1
-    ]
-   ],
-   "gun": [
-    "e1",
-    "fang",
-    11.0
-   ],
-   "waves": [
-    {
-     "at": 12.0,
-     "foes": [
-      [
-       "heavy",
-       23.1,
-       31.7
-      ],
-      [
-       "heavy",
-       82.9,
-       21.3
-      ],
-      [
-       "hauler",
-       16.2,
-       19.1
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     69.2,
-     31.7
-    ],
-    [
-     30.8,
-     31.7
-    ],
-    [
-     50.0,
-     52.3
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    79.9,
-    52.6
-   ]
-  },
-  {
-   "name": "Iron Gate",
-   "goal": "Destroy the Warlord",
-   "type": "boss",
-   "pay": 20,
-   "bonus": 8,
-   "condition": "No ejections · Retreats allowed",
-   "accent": "#f37b54",
-   "mortar": 7.0,
-   "enemies": [
-    [
-     "warlord",
-     50.0,
-     30.3
-    ],
-    [
-     "turret",
-     82.0,
-     27.3
-    ],
-    [
-     "turret",
-     18.0,
-     27.3
-    ]
-   ],
-   "gun": [
-    "e0",
-    "crown",
-    0.0
-   ],
-   "waves": [],
-   "pushes": [
-    {
-     "at": 1.0,
-     "lull": 8.0,
-     "foes": [
-      [
-       "heavy",
-       74.0,
-       21.3
-      ],
-      [
-       "scout",
-       23.1,
-       21.3
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     79.9,
-     55.6
-    ],
-    [
-     35.0,
-     34.7
-    ]
-   ],
-   "relays": [],
-   "cache": []
-  },
-  {
-   "name": "Switchback",
-   "goal": "Break the blockade",
-   "type": "clear",
-   "pay": 9,
-   "bonus": 4,
-   "condition": "Land three flank or rear shots",
-   "accent": "#ffb544",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     23.7,
-     30.3
-    ],
-    [
-     "heavy",
-     50.0,
-     33.1
-    ],
-    [
-     "siege",
-     75.7,
-     24.3
-    ],
-    [
-     "turret",
-     20.1,
-     21.3
-    ]
-   ],
-   "gun": [
-    "e2",
-    "needle",
-    12.0
-   ],
-   "waves": [
-    {
-     "at": 10.0,
-     "foes": [
-      [
-       "scout",
-       20.7,
-       19.8
-      ],
-      [
-       "heavy",
-       71.0,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     17.4,
-     52.6
-    ],
-    [
-     67.7,
-     36.2
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    17.1,
-    37.7
-   ]
-  },
-  {
-   "name": "Relay Ridge",
-   "goal": "Hold both relays",
-   "type": "link",
-   "pay": 10,
-   "bonus": 5,
-   "condition": "Link both in under 45s",
-   "accent": "#69dacb",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "turret",
-     50.0,
-     27.3
-    ],
-    [
-     "scout",
-     74.0,
-     43.7
-    ],
-    [
-     "heavy",
-     35.0,
-     36.2
-    ]
-   ],
-   "gun": [
-    "e1",
-    "viper",
-    10.0
-   ],
-   "waves": [
-    {
-     "at": 8.0,
-     "foes": [
-      [
-       "heavy",
-       14.1,
-       21.3
-      ],
-      [
-       "scout",
-       85.9,
-       22.8
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "at": 7.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       26.0,
-       19.8
-      ],
-      [
-       "scout",
-       82.9,
-       19.8
-      ]
-     ]
+     "id": 4,
+     "name": "Red Divide",
+     "x": 76.0,
+     "y": 35.0,
+     "effect": "Mule starts with 25% more hull"
     },
     {
-     "at": 18.0,
-     "lull": 3.0,
-     "foes": [
-      [
-       "heavy",
-       76.9,
-       19.8
-      ],
-      [
-       "scout",
-       17.1,
-       19.8
-      ]
-     ]
+     "id": 5,
+     "name": "Iron Gate",
+     "x": 50.0,
+     "y": 12.0,
+     "effect": "Break through to the next patrol"
     }
    ],
-   "cover": [
+   "links": [
     [
-     32.0,
-     48.2
+     0,
+     1
     ],
     [
-     82.3,
-     43.7
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
     ]
    ],
-   "relays": [
-    [
-     18.6,
-     36.4
-    ],
-    [
-     79.9,
-     33.5
-    ]
+   "advantage": [
+    "",
+    "Gate artillery fires only every 11s",
+    "One less scout in the Warlord’s escort"
    ],
-   "cache": []
-  },
-  {
-   "name": "The Long Cut",
-   "goal": "Protect the crawler",
-   "type": "defend",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Keep Mule above 75% hull",
-   "accent": "#fca452",
-   "mortar": 0.0,
-   "enemies": [
-    [
-     "scout",
-     20.1,
-     34.7
-    ],
-    [
-     "scout",
-     79.9,
-     31.7
-    ],
-    [
-     "heavy",
-     56.0,
-     28.8
-    ]
-   ],
-   "gun": [
-    "e4",
-    "tempest",
-    25.0
-   ],
-   "waves": [
+   "patrols": [
     {
-     "at": 11.0,
-     "foes": [
-      [
-       "scout",
-       41.0,
-       24.3
-      ],
-      [
-       "siege",
-       14.1,
-       19.1
-      ],
-      [
-       "heavy",
-       79.9,
-       18.3
+     "0": {
+      "pay": 9,
+      "bonus": 4,
+      "condition": "Land three flank or rear shots",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Switchback",
+        "type": "clear",
+        "mark": "",
+        "goal": "Break the blockade",
+        "hint": "Double-tap an enemy: Kite flanks it.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          23.7,
+          30.3
+         ],
+         [
+          "heavy",
+          50.0,
+          33.1
+         ],
+         [
+          "siege",
+          75.7,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            20.7,
+            19.8
+           ],
+           [
+            "heavy",
+            71.0,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-0-0"
+       },
+       {
+        "area": "Dust trail",
+        "type": "hunt",
+        "mark": "scout",
+        "goal": "Catch both scouts",
+        "hint": "Target the scouts. Leave the heavy.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          33.2
+         ],
+         [
+          "heavy",
+          47.0,
+          42.2
+         ],
+         [
+          "scout",
+          82.9,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-0-1"
+       },
+       {
+        "area": "Cable lift",
+        "type": "power",
+        "mark": "",
+        "goal": "Open the pass",
+        "hint": "Keep the lift ring clear.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 13.0,
+        "enemies": [
+         [
+          "heavy",
+          65.0,
+          33.2
+         ],
+         [
+          "scout",
+          23.1,
+          40.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-0-2"
+       }
       ]
-     ]
+     },
+     "1": {
+      "pay": 10,
+      "bonus": 5,
+      "condition": "Bring the ridge online in under 80s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Relay Ridge",
+        "type": "link",
+        "mark": "",
+        "goal": "Hold both relays",
+        "hint": "Split right · Link both for 32s.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 32.0,
+        "enemies": [
+         [
+          "turret",
+          50.0,
+          27.3
+         ],
+         [
+          "scout",
+          74.0,
+          43.7
+         ],
+         [
+          "heavy",
+          35.0,
+          36.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            21.3
+           ],
+           [
+            "scout",
+            85.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 7.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            26.0,
+            19.8
+           ],
+           [
+            "scout",
+            82.9,
+            19.8
+           ]
+          ]
+         },
+         {
+          "at": 18.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            76.9,
+            19.8
+           ],
+           [
+            "scout",
+            17.1,
+            19.8
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-1-0"
+       },
+       {
+        "area": "Gun line",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Silence both guns",
+        "hint": "Flank the dish to reach each gun.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          23.1,
+          28.8
+         ],
+         [
+          "heavy",
+          41.0,
+          45.2
+         ],
+         [
+          "turret",
+          76.9,
+          25.8
+         ],
+         [
+          "scout",
+          82.9,
+          36.2
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-1-1"
+       },
+       {
+        "area": "High mast",
+        "type": "power",
+        "mark": "",
+        "goal": "Feed either mast",
+        "hint": "Finish one ring to power the ridge.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 17.0,
+        "enemies": [
+         [
+          "heavy",
+          76.9,
+          42.2
+         ],
+         [
+          "turret",
+          35.0,
+          24.3
+         ],
+         [
+          "scout",
+          17.1,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-1-2"
+       }
+      ]
+     },
+     "2": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Keep Mule above 75% hull",
+      "gun": {
+       "id": "e4",
+       "gun": "tempest",
+       "limit": 25.0
+      },
+      "fields": [
+       {
+        "area": "The Long Cut",
+        "type": "defend",
+        "mark": "",
+        "goal": "Protect the crawler",
+        "hint": "Protect Mule · Siege drops at 11s.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          34.7
+         ],
+         [
+          "scout",
+          79.9,
+          31.7
+         ],
+         [
+          "heavy",
+          56.0,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.0,
+          "foes": [
+           [
+            "scout",
+            41.0,
+            24.3
+           ],
+           [
+            "siege",
+            14.1,
+            19.1
+           ],
+           [
+            "heavy",
+            79.9,
+            18.3
+           ]
+          ]
+         },
+         {
+          "at": 26.0,
+          "foes": [
+           [
+            "scout",
+            87.4,
+            57.1
+           ],
+           [
+            "heavy",
+            50.0,
+            27.3
+           ],
+           [
+            "scout",
+            12.6,
+            58.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-2-0"
+       },
+       {
+        "area": "Drawbridge",
+        "type": "power",
+        "mark": "",
+        "goal": "Lower the bridge",
+        "hint": "Hold the winch. Watch Mule’s flank.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          29.0,
+          36.2
+         ],
+         [
+          "scout",
+          59.0,
+          46.7
+         ],
+         [
+          "turret",
+          79.9,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            58.6
+           ],
+           [
+            "scout",
+            14.1,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-2-1"
+       },
+       {
+        "area": "Back slope",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Hunt both siege rigs",
+        "hint": "Sprint past the guards to the guns.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          20.1,
+          27.3
+         ],
+         [
+          "heavy",
+          50.0,
+          49.6
+         ],
+         [
+          "siege",
+          79.9,
+          31.7
+         ],
+         [
+          "scout",
+          62.0,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-2-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Break the cordon in under 85s with no ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Salt Kilns",
+        "type": "jam",
+        "mark": "",
+        "goal": "Silence the jammers",
+        "hint": "Split fire · Tap pilot, then jammer",
+        "mortar": 8.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "jammer",
+          20.1,
+          26.5
+         ],
+         [
+          "jammer",
+          79.6,
+          27.3
+         ],
+         [
+          "heavy",
+          57.5,
+          38.5
+         ],
+         [
+          "scout",
+          23.1,
+          40.7
+         ],
+         [
+          "siege",
+          56.0,
+          19.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 2.0,
+          "lull": 9.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            22.8
+           ],
+           [
+            "scout",
+            17.1,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-3-0"
+       },
+       {
+        "area": "Brine wells",
+        "type": "power",
+        "mark": "",
+        "goal": "Start both pumps",
+        "hint": "Charge both rings in either order.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 10.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          37.7
+         ],
+         [
+          "heavy",
+          74.0,
+          33.2
+         ],
+         [
+          "siege",
+          50.0,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-3-1"
+       },
+       {
+        "area": "Salt pan",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break the cordon",
+        "hint": "Flank both heavies. Dodge the marks.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          32.0,
+          31.7
+         ],
+         [
+          "heavy",
+          74.0,
+          42.2
+         ],
+         [
+          "scout",
+          47.0,
+          43.7
+         ],
+         [
+          "turret",
+          82.9,
+          24.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-3-2"
+       }
+      ]
+     },
+     "4": {
+      "pay": 14,
+      "bonus": 7,
+      "condition": "Drain the reserve in under 65s",
+      "gun": {
+       "id": "e1",
+       "gun": "fang",
+       "limit": 11.0
+      },
+      "fields": [
+       {
+        "area": "Red Divide",
+        "type": "convoy",
+        "mark": "",
+        "goal": "Stop the convoy",
+        "hint": "Flank the haulers before they exit.",
+        "mortar": 12.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          39.2
+         ],
+         [
+          "scout",
+          20.1,
+          40.7
+         ],
+         [
+          "turret",
+          74.0,
+          24.3
+         ],
+         [
+          "scout",
+          32.0,
+          27.3
+         ],
+         [
+          "hauler",
+          16.2,
+          19.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "heavy",
+            76.9,
+            31.7
+           ],
+           [
+            "scout",
+            17.1,
+            21.3
+           ],
+           [
+            "hauler",
+            83.8,
+            19.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-4-0"
+       },
+       {
+        "area": "Tanker yard",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Drop both escorts",
+        "hint": "Hit the two heavies from behind.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          23.1,
+          33.2
+         ],
+         [
+          "heavy",
+          74.0,
+          39.2
+         ],
+         [
+          "siege",
+          38.0,
+          24.3
+         ],
+         [
+          "scout",
+          50.0,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-4-1"
+       },
+       {
+        "area": "Spillway",
+        "type": "power",
+        "mark": "",
+        "goal": "Open either valve",
+        "hint": "Commit the lance to one valve.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 18.0,
+        "enemies": [
+         [
+          "heavy",
+          26.0,
+          40.7
+         ],
+         [
+          "turret",
+          76.9,
+          24.3
+         ],
+         [
+          "scout",
+          65.0,
+          45.2
+         ],
+         [
+          "siege",
+          50.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            34.7
+           ],
+           [
+            "scout",
+            14.1,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-4-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 20,
+      "bonus": 8,
+      "condition": "No ejections · Retreats allowed",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Outer wall",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Break both sentries",
+        "hint": "Focus the two turrets.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          20.1,
+          27.3
+         ],
+         [
+          "heavy",
+          29.0,
+          45.2
+         ],
+         [
+          "turret",
+          79.9,
+          30.3
+         ],
+         [
+          "siege",
+          65.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            52.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-5-0"
+       },
+       {
+        "area": "Gate lock",
+        "type": "power",
+        "mark": "",
+        "goal": "Lift the lock",
+        "hint": "Hold the lock. Save your ultimates.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          37.7
+         ],
+         [
+          "scout",
+          17.1,
+          43.7
+         ],
+         [
+          "siege",
+          79.9,
+          27.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            20.1,
+            22.8
+           ],
+           [
+            "heavy",
+            82.9,
+            46.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-5-1"
+       },
+       {
+        "area": "Iron Gate",
+        "type": "boss",
+        "mark": "",
+        "goal": "Destroy the Warlord",
+        "hint": "Get behind the Warlord’s armor.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          50.0,
+          30.3
+         ],
+         [
+          "turret",
+          18.0,
+          27.3
+         ],
+         [
+          "turret",
+          82.0,
+          27.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 1.0,
+          "lull": 8.0,
+          "foes": [
+           [
+            "scout",
+            23.1,
+            21.3
+           ],
+           [
+            "scout",
+            76.9,
+            21.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-5-2"
+       }
+      ]
+     }
     },
     {
-     "at": 26.0,
-     "foes": [
-      [
-       "scout",
-       87.4,
-       57.1
-      ],
-      [
-       "siege",
-       50.0,
-       24.3
-      ],
-      [
-       "scout",
-       12.6,
-       58.6
+     "0": {
+      "pay": 9,
+      "bonus": 4,
+      "condition": "Land three flank or rear shots",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Switchback",
+        "type": "clear",
+        "mark": "",
+        "goal": "Break the blockade",
+        "hint": "Outflank the siege and its sentry.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          76.3,
+          30.3
+         ],
+         [
+          "heavy",
+          50.0,
+          33.1
+         ],
+         [
+          "siege",
+          24.3,
+          24.3
+         ],
+         [
+          "turret",
+          79.9,
+          21.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            79.3,
+            19.8
+           ],
+           [
+            "heavy",
+            29.0,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-6-0"
+       },
+       {
+        "area": "Dust trail",
+        "type": "hunt",
+        "mark": "scout",
+        "goal": "Catch both scouts",
+        "hint": "Target the scouts. Leave the heavy.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          79.9,
+          33.2
+         ],
+         [
+          "heavy",
+          53.0,
+          42.2
+         ],
+         [
+          "scout",
+          17.1,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-6-1"
+       },
+       {
+        "area": "Cable lift",
+        "type": "power",
+        "mark": "",
+        "goal": "Open the pass",
+        "hint": "Keep the lift ring clear.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 13.0,
+        "enemies": [
+         [
+          "heavy",
+          35.0,
+          33.2
+         ],
+         [
+          "scout",
+          76.9,
+          40.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-6-2"
+       }
       ]
-     ]
+     },
+     "1": {
+      "pay": 10,
+      "bonus": 5,
+      "condition": "Bring the ridge online in under 80s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Relay Ridge",
+        "type": "link",
+        "mark": "",
+        "goal": "Hold both relays",
+        "hint": "Split right · Link both for 32s.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 32.0,
+        "enemies": [
+         [
+          "turret",
+          50.0,
+          27.3
+         ],
+         [
+          "scout",
+          26.0,
+          43.7
+         ],
+         [
+          "heavy",
+          65.0,
+          36.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "heavy",
+            85.9,
+            21.3
+           ],
+           [
+            "scout",
+            14.1,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 7.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            74.0,
+            19.8
+           ],
+           [
+            "scout",
+            17.1,
+            19.8
+           ]
+          ]
+         },
+         {
+          "at": 18.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            23.1,
+            19.8
+           ],
+           [
+            "scout",
+            82.9,
+            19.8
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-7-0"
+       },
+       {
+        "area": "Gun line",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Silence both guns",
+        "hint": "Flank the dish to reach each gun.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          76.9,
+          28.8
+         ],
+         [
+          "heavy",
+          59.0,
+          45.2
+         ],
+         [
+          "turret",
+          23.1,
+          25.8
+         ],
+         [
+          "scout",
+          17.1,
+          36.2
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-7-1"
+       },
+       {
+        "area": "High mast",
+        "type": "power",
+        "mark": "",
+        "goal": "Feed either mast",
+        "hint": "Finish one ring to power the ridge.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 17.0,
+        "enemies": [
+         [
+          "heavy",
+          23.1,
+          42.2
+         ],
+         [
+          "turret",
+          65.0,
+          24.3
+         ],
+         [
+          "scout",
+          82.9,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-7-2"
+       }
+      ]
+     },
+     "2": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Keep Mule above 75% hull",
+      "gun": {
+       "id": "e4",
+       "gun": "tempest",
+       "limit": 25.0
+      },
+      "fields": [
+       {
+        "area": "The Long Cut",
+        "type": "defend",
+        "mark": "",
+        "goal": "Protect the crawler",
+        "hint": "Protect Mule · Siege drops at 11s.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          79.9,
+          34.7
+         ],
+         [
+          "scout",
+          20.1,
+          31.7
+         ],
+         [
+          "heavy",
+          44.0,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.0,
+          "foes": [
+           [
+            "scout",
+            59.0,
+            24.3
+           ],
+           [
+            "siege",
+            85.9,
+            19.1
+           ],
+           [
+            "heavy",
+            20.1,
+            18.3
+           ]
+          ]
+         },
+         {
+          "at": 26.0,
+          "foes": [
+           [
+            "scout",
+            12.6,
+            57.1
+           ],
+           [
+            "siege",
+            50.0,
+            24.3
+           ],
+           [
+            "scout",
+            87.4,
+            58.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-8-0"
+       },
+       {
+        "area": "Drawbridge",
+        "type": "power",
+        "mark": "",
+        "goal": "Lower the bridge",
+        "hint": "Hold the winch. Watch Mule’s flank.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          71.0,
+          36.2
+         ],
+         [
+          "scout",
+          41.0,
+          46.7
+         ],
+         [
+          "turret",
+          20.1,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            58.6
+           ],
+           [
+            "scout",
+            85.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-8-1"
+       },
+       {
+        "area": "Back slope",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Hunt both siege rigs",
+        "hint": "Sprint past the guards to the guns.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          79.9,
+          27.3
+         ],
+         [
+          "heavy",
+          50.0,
+          49.6
+         ],
+         [
+          "siege",
+          20.1,
+          31.7
+         ],
+         [
+          "scout",
+          38.0,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-8-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Break the cordon in under 85s with no ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Salt Kilns",
+        "type": "jam",
+        "mark": "",
+        "goal": "Silence the jammers",
+        "hint": "Split fire · Tap pilot, then jammer",
+        "mortar": 8.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "jammer",
+          79.9,
+          26.5
+         ],
+         [
+          "jammer",
+          20.4,
+          27.3
+         ],
+         [
+          "heavy",
+          42.5,
+          38.5
+         ],
+         [
+          "scout",
+          76.9,
+          40.7
+         ],
+         [
+          "siege",
+          44.0,
+          19.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 2.0,
+          "lull": 9.0,
+          "foes": [
+           [
+            "heavy",
+            68.0,
+            21.3
+           ],
+           [
+            "scout",
+            82.9,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-9-0"
+       },
+       {
+        "area": "Brine wells",
+        "type": "power",
+        "mark": "",
+        "goal": "Start both pumps",
+        "hint": "Charge both rings in either order.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 10.0,
+        "enemies": [
+         [
+          "scout",
+          79.9,
+          37.7
+         ],
+         [
+          "heavy",
+          26.0,
+          33.2
+         ],
+         [
+          "siege",
+          50.0,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-9-1"
+       },
+       {
+        "area": "Salt pan",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break the cordon",
+        "hint": "Flank both heavies. Dodge the marks.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          68.0,
+          31.7
+         ],
+         [
+          "heavy",
+          26.0,
+          42.2
+         ],
+         [
+          "scout",
+          53.0,
+          43.7
+         ],
+         [
+          "turret",
+          17.1,
+          24.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-9-2"
+       }
+      ]
+     },
+     "4": {
+      "pay": 14,
+      "bonus": 7,
+      "condition": "Drain the reserve in under 65s",
+      "gun": {
+       "id": "e1",
+       "gun": "fang",
+       "limit": 11.0
+      },
+      "fields": [
+       {
+        "area": "Red Divide",
+        "type": "convoy",
+        "mark": "",
+        "goal": "Stop the convoy",
+        "hint": "Flank the haulers before they exit.",
+        "mortar": 12.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          39.2
+         ],
+         [
+          "scout",
+          79.9,
+          40.7
+         ],
+         [
+          "turret",
+          26.0,
+          24.3
+         ],
+         [
+          "scout",
+          68.0,
+          27.3
+         ],
+         [
+          "hauler",
+          83.8,
+          19.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "heavy",
+            23.1,
+            31.7
+           ],
+           [
+            "heavy",
+            82.9,
+            21.3
+           ],
+           [
+            "hauler",
+            16.2,
+            19.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-10-0"
+       },
+       {
+        "area": "Tanker yard",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Drop both escorts",
+        "hint": "Hit the two heavies from behind.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          76.9,
+          33.2
+         ],
+         [
+          "heavy",
+          26.0,
+          39.2
+         ],
+         [
+          "siege",
+          62.0,
+          24.3
+         ],
+         [
+          "scout",
+          50.0,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            17.1,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-10-1"
+       },
+       {
+        "area": "Spillway",
+        "type": "power",
+        "mark": "",
+        "goal": "Open either valve",
+        "hint": "Commit the lance to one valve.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 18.0,
+        "enemies": [
+         [
+          "heavy",
+          74.0,
+          40.7
+         ],
+         [
+          "turret",
+          23.1,
+          24.3
+         ],
+         [
+          "scout",
+          35.0,
+          45.2
+         ],
+         [
+          "siege",
+          50.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            34.7
+           ],
+           [
+            "scout",
+            85.9,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-10-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 20,
+      "bonus": 8,
+      "condition": "No ejections · Retreats allowed",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Outer wall",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Break both sentries",
+        "hint": "Focus the two turrets.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          79.9,
+          27.3
+         ],
+         [
+          "heavy",
+          71.0,
+          45.2
+         ],
+         [
+          "turret",
+          20.1,
+          30.3
+         ],
+         [
+          "siege",
+          35.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            52.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-11-0"
+       },
+       {
+        "area": "Gate lock",
+        "type": "power",
+        "mark": "",
+        "goal": "Lift the lock",
+        "hint": "Hold the lock. Save your ultimates.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          37.7
+         ],
+         [
+          "scout",
+          82.9,
+          43.7
+         ],
+         [
+          "siege",
+          20.1,
+          27.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            79.9,
+            22.8
+           ],
+           [
+            "heavy",
+            17.1,
+            46.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-11-1"
+       },
+       {
+        "area": "Iron Gate",
+        "type": "boss",
+        "mark": "",
+        "goal": "Destroy the Warlord",
+        "hint": "Get behind the Warlord’s armor.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          50.0,
+          30.3
+         ],
+         [
+          "turret",
+          82.0,
+          27.3
+         ],
+         [
+          "turret",
+          18.0,
+          27.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 1.0,
+          "lull": 8.0,
+          "foes": [
+           [
+            "heavy",
+            74.0,
+            21.3
+           ],
+           [
+            "scout",
+            23.1,
+            21.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-11-2"
+       }
+      ]
+     }
+    },
+    {
+     "0": {
+      "pay": 9,
+      "bonus": 4,
+      "condition": "Land three flank or rear shots",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Switchback",
+        "type": "clear",
+        "mark": "",
+        "goal": "Break the blockade",
+        "hint": "Outflank the siege and its sentry.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          23.7,
+          30.3
+         ],
+         [
+          "heavy",
+          50.0,
+          33.1
+         ],
+         [
+          "siege",
+          75.7,
+          24.3
+         ],
+         [
+          "turret",
+          20.1,
+          21.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            20.7,
+            19.8
+           ],
+           [
+            "heavy",
+            71.0,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-12-0"
+       },
+       {
+        "area": "Dust trail",
+        "type": "hunt",
+        "mark": "scout",
+        "goal": "Catch both scouts",
+        "hint": "Target the scouts. Leave the heavy.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          33.2
+         ],
+         [
+          "heavy",
+          47.0,
+          42.2
+         ],
+         [
+          "scout",
+          82.9,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-0-1"
+       },
+       {
+        "area": "Cable lift",
+        "type": "power",
+        "mark": "",
+        "goal": "Open the pass",
+        "hint": "Keep the lift ring clear.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 13.0,
+        "enemies": [
+         [
+          "heavy",
+          65.0,
+          33.2
+         ],
+         [
+          "scout",
+          23.1,
+          40.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-0-2"
+       }
+      ]
+     },
+     "1": {
+      "pay": 10,
+      "bonus": 5,
+      "condition": "Bring the ridge online in under 80s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Relay Ridge",
+        "type": "link",
+        "mark": "",
+        "goal": "Hold both relays",
+        "hint": "Split right · Link both for 32s.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 32.0,
+        "enemies": [
+         [
+          "turret",
+          50.0,
+          27.3
+         ],
+         [
+          "scout",
+          74.0,
+          43.7
+         ],
+         [
+          "heavy",
+          35.0,
+          36.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "heavy",
+            14.1,
+            21.3
+           ],
+           [
+            "scout",
+            85.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 7.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            26.0,
+            19.8
+           ],
+           [
+            "scout",
+            82.9,
+            19.8
+           ]
+          ]
+         },
+         {
+          "at": 18.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            76.9,
+            19.8
+           ],
+           [
+            "scout",
+            17.1,
+            19.8
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-13-0"
+       },
+       {
+        "area": "Gun line",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Silence both guns",
+        "hint": "Flank the dish to reach each gun.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          23.1,
+          28.8
+         ],
+         [
+          "heavy",
+          41.0,
+          45.2
+         ],
+         [
+          "turret",
+          76.9,
+          25.8
+         ],
+         [
+          "scout",
+          82.9,
+          36.2
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-1-1"
+       },
+       {
+        "area": "High mast",
+        "type": "power",
+        "mark": "",
+        "goal": "Feed either mast",
+        "hint": "Finish one ring to power the ridge.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 17.0,
+        "enemies": [
+         [
+          "heavy",
+          76.9,
+          42.2
+         ],
+         [
+          "turret",
+          35.0,
+          24.3
+         ],
+         [
+          "scout",
+          17.1,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-1-2"
+       }
+      ]
+     },
+     "2": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Keep Mule above 75% hull",
+      "gun": {
+       "id": "e4",
+       "gun": "tempest",
+       "limit": 25.0
+      },
+      "fields": [
+       {
+        "area": "The Long Cut",
+        "type": "defend",
+        "mark": "",
+        "goal": "Protect the crawler",
+        "hint": "Protect Mule · Siege drops at 11s.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          34.7
+         ],
+         [
+          "scout",
+          79.9,
+          31.7
+         ],
+         [
+          "heavy",
+          56.0,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.0,
+          "foes": [
+           [
+            "scout",
+            41.0,
+            24.3
+           ],
+           [
+            "siege",
+            14.1,
+            19.1
+           ],
+           [
+            "heavy",
+            79.9,
+            18.3
+           ]
+          ]
+         },
+         {
+          "at": 26.0,
+          "foes": [
+           [
+            "scout",
+            87.4,
+            57.1
+           ],
+           [
+            "siege",
+            50.0,
+            24.3
+           ],
+           [
+            "scout",
+            12.6,
+            58.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-14-0"
+       },
+       {
+        "area": "Drawbridge",
+        "type": "power",
+        "mark": "",
+        "goal": "Lower the bridge",
+        "hint": "Hold the winch. Watch Mule’s flank.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          29.0,
+          36.2
+         ],
+         [
+          "scout",
+          59.0,
+          46.7
+         ],
+         [
+          "turret",
+          79.9,
+          28.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            58.6
+           ],
+           [
+            "scout",
+            14.1,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-2-1"
+       },
+       {
+        "area": "Back slope",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Hunt both siege rigs",
+        "hint": "Sprint past the guards to the guns.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          20.1,
+          27.3
+         ],
+         [
+          "heavy",
+          50.0,
+          49.6
+         ],
+         [
+          "siege",
+          79.9,
+          31.7
+         ],
+         [
+          "scout",
+          62.0,
+          25.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-2-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 13,
+      "bonus": 6,
+      "condition": "Break the cordon in under 85s with no ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Salt Kilns",
+        "type": "jam",
+        "mark": "",
+        "goal": "Silence the jammers",
+        "hint": "Split fire · Tap pilot, then jammer",
+        "mortar": 8.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "jammer",
+          20.1,
+          26.5
+         ],
+         [
+          "jammer",
+          79.6,
+          27.3
+         ],
+         [
+          "heavy",
+          57.5,
+          38.5
+         ],
+         [
+          "scout",
+          23.1,
+          40.7
+         ],
+         [
+          "siege",
+          56.0,
+          19.8
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 2.0,
+          "lull": 9.0,
+          "foes": [
+           [
+            "heavy",
+            32.0,
+            21.3
+           ],
+           [
+            "scout",
+            17.1,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-15-0"
+       },
+       {
+        "area": "Brine wells",
+        "type": "power",
+        "mark": "",
+        "goal": "Start both pumps",
+        "hint": "Charge both rings in either order.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 10.0,
+        "enemies": [
+         [
+          "scout",
+          20.1,
+          37.7
+         ],
+         [
+          "heavy",
+          74.0,
+          33.2
+         ],
+         [
+          "siege",
+          50.0,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-3-1"
+       },
+       {
+        "area": "Salt pan",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break the cordon",
+        "hint": "Flank both heavies. Dodge the marks.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          32.0,
+          31.7
+         ],
+         [
+          "heavy",
+          74.0,
+          42.2
+         ],
+         [
+          "scout",
+          47.0,
+          43.7
+         ],
+         [
+          "turret",
+          82.9,
+          24.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-3-2"
+       }
+      ]
+     },
+     "4": {
+      "pay": 14,
+      "bonus": 7,
+      "condition": "Drain the reserve in under 65s",
+      "gun": {
+       "id": "e1",
+       "gun": "fang",
+       "limit": 11.0
+      },
+      "fields": [
+       {
+        "area": "Red Divide",
+        "type": "convoy",
+        "mark": "",
+        "goal": "Stop the convoy",
+        "hint": "Flank the haulers before they exit.",
+        "mortar": 12.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          39.2
+         ],
+         [
+          "scout",
+          20.1,
+          40.7
+         ],
+         [
+          "turret",
+          74.0,
+          24.3
+         ],
+         [
+          "scout",
+          32.0,
+          27.3
+         ],
+         [
+          "hauler",
+          16.2,
+          19.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "heavy",
+            76.9,
+            31.7
+           ],
+           [
+            "heavy",
+            17.1,
+            21.3
+           ],
+           [
+            "hauler",
+            83.8,
+            19.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "kestrel-16-0"
+       },
+       {
+        "area": "Tanker yard",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Drop both escorts",
+        "hint": "Hit the two heavies from behind.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          23.1,
+          33.2
+         ],
+         [
+          "heavy",
+          74.0,
+          39.2
+         ],
+         [
+          "siege",
+          38.0,
+          24.3
+         ],
+         [
+          "scout",
+          50.0,
+          45.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-4-1"
+       },
+       {
+        "area": "Spillway",
+        "type": "power",
+        "mark": "",
+        "goal": "Open either valve",
+        "hint": "Commit the lance to one valve.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 18.0,
+        "enemies": [
+         [
+          "heavy",
+          26.0,
+          40.7
+         ],
+         [
+          "turret",
+          76.9,
+          24.3
+         ],
+         [
+          "scout",
+          65.0,
+          45.2
+         ],
+         [
+          "siege",
+          50.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            34.7
+           ],
+           [
+            "scout",
+            14.1,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-4-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 20,
+      "bonus": 8,
+      "condition": "No ejections · Retreats allowed",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Outer wall",
+        "type": "hunt",
+        "mark": "turret",
+        "goal": "Break both sentries",
+        "hint": "Focus the two turrets.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "turret",
+          20.1,
+          27.3
+         ],
+         [
+          "heavy",
+          29.0,
+          45.2
+         ],
+         [
+          "turret",
+          79.9,
+          30.3
+         ],
+         [
+          "siege",
+          65.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            52.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-5-0"
+       },
+       {
+        "area": "Gate lock",
+        "type": "power",
+        "mark": "",
+        "goal": "Lift the lock",
+        "hint": "Hold the lock. Save your ultimates.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          37.7
+         ],
+         [
+          "scout",
+          17.1,
+          43.7
+         ],
+         [
+          "siege",
+          79.9,
+          27.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            20.1,
+            22.8
+           ],
+           [
+            "heavy",
+            82.9,
+            46.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "kestrel-5-1"
+       },
+       {
+        "area": "Iron Gate",
+        "type": "boss",
+        "mark": "",
+        "goal": "Destroy the Warlord",
+        "hint": "Get behind the Warlord’s armor.",
+        "mortar": 9.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          50.0,
+          30.3
+         ],
+         [
+          "turret",
+          18.0,
+          27.3
+         ],
+         [
+          "turret",
+          82.0,
+          27.3
+         ]
+        ],
+        "waves": [],
+        "pushes": [
+         {
+          "at": 1.0,
+          "lull": 8.0,
+          "foes": [
+           [
+            "heavy",
+            26.0,
+            21.3
+           ],
+           [
+            "scout",
+            76.9,
+            21.3
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "kestrel-17-2"
+       }
+      ]
+     }
     }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     18.6,
-     60.1
-    ],
-    [
-     59.9,
-     52.6
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    74.0,
-    45.9
    ]
   },
-  {
-   "name": "Salt Kilns",
-   "goal": "Silence the jammers",
-   "type": "jam",
-   "pay": 13,
-   "bonus": 6,
-   "condition": "Field clear in under 45s with no ejections",
-   "accent": "#9be8e1",
-   "mortar": 8.0,
-   "enemies": [
-    [
-     "jammer",
-     20.1,
-     26.5
-    ],
-    [
-     "jammer",
-     79.6,
-     27.3
-    ],
-    [
-     "heavy",
-     57.5,
-     38.5
-    ],
-    [
-     "scout",
-     23.1,
-     40.7
-    ],
-    [
-     "siege",
-     56.0,
-     19.8
-    ]
-   ],
-   "gun": [
-    "e0",
-    "arc",
-    17.0
-   ],
-   "waves": [],
-   "pushes": [
+  "lantern": {
+   "name": "Lantern",
+   "map": "Lantern",
+   "sites": [
     {
-     "at": 2.0,
-     "lull": 9.0,
-     "foes": [
-      [
-       "heavy",
-       32.0,
-       21.3
-      ],
-      [
-       "scout",
-       17.1,
-       24.3
-      ]
-     ]
+     "id": 0,
+     "name": "Landfall",
+     "x": 60.0,
+     "y": 86.0,
+     "effect": "Field drops cost 1 part less"
+    },
+    {
+     "id": 1,
+     "name": "Long Shadow",
+     "x": 76.0,
+     "y": 51.0,
+     "effect": "Kite scans for 8s instead of 5s"
+    },
+    {
+     "id": 3,
+     "name": "Cold Kilns",
+     "x": 24.0,
+     "y": 42.0,
+     "effect": "Sprint costs 10 heat instead of 20"
+    },
+    {
+     "id": 5,
+     "name": "The Lamp",
+     "x": 43.0,
+     "y": 12.0,
+     "effect": "Break through to the next patrol"
     }
    ],
-   "cover": [
+   "links": [
     [
-     56.0,
-     49.6
+     0,
+     3
     ],
     [
-     14.1,
-     40.7
+     0,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     1,
+     5
     ]
    ],
-   "relays": [],
-   "cache": []
-  },
-  {
-   "name": "Red Divide",
-   "goal": "Stop the convoy",
-   "type": "convoy",
-   "pay": 14,
-   "bonus": 7,
-   "condition": "Stop both haulers in under 30s",
-   "accent": "#ef8458",
-   "mortar": 12.0,
-   "enemies": [
-    [
-     "heavy",
-     50.0,
-     39.2
-    ],
-    [
-     "scout",
-     20.1,
-     40.7
-    ],
-    [
-     "turret",
-     74.0,
-     24.3
-    ],
-    [
-     "scout",
-     32.0,
-     27.3
-    ],
-    [
-     "hauler",
-     16.2,
-     19.1
-    ]
+   "advantage": [
+    "",
+    "Generator power slows Big Bite’s saw",
+    "No Manta backup at The Lamp"
    ],
-   "gun": [
-    "e1",
-    "fang",
-    11.0
-   ],
-   "waves": [
+   "patrols": [
     {
-     "at": 12.0,
-     "foes": [
-      [
-       "heavy",
-       76.9,
-       31.7
-      ],
-      [
-       "heavy",
-       17.1,
-       21.3
-      ],
-      [
-       "hauler",
-       83.8,
-       19.1
+     "0": {
+      "pay": 14,
+      "bonus": 4,
+      "condition": "Light the route in under 52s",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Landing strip",
+        "type": "survey",
+        "mark": "",
+        "goal": "Down the Manta",
+        "hint": "Down the Manta. Copy its survey at the wreck.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 5.0,
+        "enemies": [
+         [
+          "scout",
+          75.7,
+          45.8
+         ],
+         [
+          "heavy",
+          37.7,
+          32.0
+         ],
+         [
+          "siege",
+          59.3,
+          24.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.5,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            55.6
+           ],
+           [
+            "heavy",
+            85.9,
+            19.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "lantern-0-0"
+       },
+       {
+        "area": "Blue chute",
+        "type": "hunt",
+        "mark": "scout",
+        "goal": "Catch both Skates",
+        "hint": "Pin the two Skates. Their guards can wait.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          76.0,
+          36.2
+         ],
+         [
+          "heavy",
+          39.5,
+          48.5
+         ],
+         [
+          "scout",
+          18.0,
+          23.2
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-0-1"
+       },
+       {
+        "area": "Waylight",
+        "type": "power",
+        "mark": "",
+        "goal": "Light the route",
+        "hint": "Stand in the beacon ring. Keep it clear.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 13.0,
+        "enemies": [
+         [
+          "heavy",
+          31.4,
+          36.2
+         ],
+         [
+          "scout",
+          84.7,
+          48.6
+         ],
+         [
+          "siege",
+          73.4,
+          25.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            15.3,
+            22.5
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-0-2"
+       }
       ]
-     ]
+     },
+     "1": {
+      "pay": 18,
+      "bonus": 5,
+      "condition": "Close the circuit in under 75s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Twin banks",
+        "type": "power",
+        "mark": "",
+        "goal": "Wake the grid",
+        "hint": "Charge either ring. Power stays on.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          24.9,
+          39.9
+         ],
+         [
+          "scout",
+          57.5,
+          45.5
+         ],
+         [
+          "siege",
+          69.2,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.5,
+          "foes": [
+           [
+            "heavy",
+            87.1,
+            22.8
+           ],
+           [
+            "scout",
+            13.5,
+            49.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 15.0,
+          "lull": 3.5,
+          "foes": [
+           [
+            "scout",
+            46.1,
+            21.9
+           ],
+           [
+            "scout",
+            85.9,
+            60.4
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "lantern-1-0"
+       },
+       {
+        "area": "Ice dam",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break both Plows",
+        "hint": "Draw the blades one way. Flank the Plows.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          69.8,
+          42.9
+         ],
+         [
+          "scout",
+          50.0,
+          26.4
+         ],
+         [
+          "heavy",
+          27.8,
+          36.5
+         ],
+         [
+          "siege",
+          77.5,
+          23.5
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-1-1"
+       },
+       {
+        "area": "Fork station",
+        "type": "power",
+        "mark": "",
+        "goal": "Charge either end",
+        "hint": "Pick a ring. One full charge closes the line.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 16.0,
+        "enemies": [
+         [
+          "heavy",
+          29.6,
+          41.9
+         ],
+         [
+          "scout",
+          71.6,
+          38.3
+         ],
+         [
+          "siege",
+          80.8,
+          21.6
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            29.8
+           ],
+           [
+            "heavy",
+            15.0,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-1-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 18,
+      "bonus": 6,
+      "condition": "Save Wick radio in under 62s",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Steam works",
+        "type": "blackout",
+        "mark": "",
+        "goal": "Cut the static",
+        "hint": "Drop the dishes 13s apart or less.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "jammer",
+          20.1,
+          44.4
+         ],
+         [
+          "jammer",
+          74.0,
+          24.9
+         ],
+         [
+          "heavy",
+          82.3,
+          49.3
+         ],
+         [
+          "scout",
+          55.4,
+          39.1
+         ],
+         [
+          "siege",
+          35.3,
+          23.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "scout",
+            86.8,
+            24.4
+           ],
+           [
+            "scout",
+            13.2,
+            33.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-3-0"
+       },
+       {
+        "area": "Wick aerial",
+        "type": "power",
+        "mark": "",
+        "goal": "Raise the aerial",
+        "hint": "Hold the aerial ring clear of Tallow.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 12.0,
+        "enemies": [
+         [
+          "heavy",
+          78.7,
+          32.0
+         ],
+         [
+          "scout",
+          46.7,
+          41.4
+         ],
+         [
+          "scout",
+          17.1,
+          49.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 6.2,
+          "foes": [
+           [
+            "siege",
+            38.0,
+            21.3
+           ],
+           [
+            "scout",
+            86.5,
+            24.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-3-1"
+       },
+       {
+        "area": "Listening post",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Hunt both Mantas",
+        "hint": "Rush a pod. Stay off the other’s marks.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          77.5,
+          25.9
+         ],
+         [
+          "heavy",
+          52.1,
+          42.3
+         ],
+         [
+          "siege",
+          22.5,
+          24.9
+         ],
+         [
+          "scout",
+          26.0,
+          38.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            35.0
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-3-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 20,
+      "bonus": 8,
+      "condition": "Lose no more than one support",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Breakwater",
+        "type": "prow",
+        "mark": "",
+        "goal": "Crack the prow",
+        "hint": "Dodge the red line. Flank as the saw fires.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          48.2,
+          32.3
+         ],
+         [
+          "scout",
+          83.2,
+          41.1
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-5-0"
+       },
+       {
+        "area": "Floodgate",
+        "type": "feeds",
+        "mark": "",
+        "goal": "Cut both feeds",
+        "hint": "Hit the two shield feeds. Dodge the crossfire.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          48.5,
+          27.0
+         ],
+         [
+          "jammer",
+          78.4,
+          34.7
+         ],
+         [
+          "jammer",
+          20.4,
+          35.8
+         ],
+         [
+          "heavy",
+          62.6,
+          34.3
+         ],
+         [
+          "scout",
+          43.4,
+          52.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            13.2,
+            23.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-5-1"
+       },
+       {
+        "area": "The tower",
+        "type": "tower",
+        "mark": "",
+        "goal": "Save the tower",
+        "hint": "Flank Big Bite before the third cut.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          62.3,
+          31.9
+         ],
+         [
+          "heavy",
+          35.3,
+          42.2
+         ],
+         [
+          "scout",
+          16.8,
+          30.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 15.0,
+          "foes": [
+           [
+            "siege",
+            16.8,
+            24.0
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-5-2"
+       }
+      ]
+     }
+    },
+    {
+     "0": {
+      "pay": 14,
+      "bonus": 4,
+      "condition": "Light the route in under 52s",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Landing strip",
+        "type": "survey",
+        "mark": "",
+        "goal": "Down the Manta",
+        "hint": "Down the Manta. Copy its survey at the wreck.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 5.0,
+        "enemies": [
+         [
+          "scout",
+          24.3,
+          45.8
+         ],
+         [
+          "heavy",
+          62.3,
+          32.0
+         ],
+         [
+          "siege",
+          40.7,
+          24.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.5,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            55.6
+           ],
+           [
+            "heavy",
+            14.1,
+            19.8
+           ],
+           [
+            "scout",
+            86.2,
+            26.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": true,
+        "picture": "lantern-6-0"
+       },
+       {
+        "area": "Blue chute",
+        "type": "hunt",
+        "mark": "scout",
+        "goal": "Catch both Skates",
+        "hint": "Pin the two Skates. Their guards can wait.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "scout",
+          24.0,
+          36.2
+         ],
+         [
+          "heavy",
+          60.5,
+          48.5
+         ],
+         [
+          "scout",
+          82.0,
+          23.2
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-6-1"
+       },
+       {
+        "area": "Waylight",
+        "type": "power",
+        "mark": "",
+        "goal": "Light the route",
+        "hint": "Stand in the beacon ring. Keep it clear.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 13.0,
+        "enemies": [
+         [
+          "heavy",
+          68.6,
+          36.2
+         ],
+         [
+          "scout",
+          15.3,
+          48.6
+         ],
+         [
+          "siege",
+          26.6,
+          25.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            84.7,
+            22.5
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-6-2"
+       }
+      ]
+     },
+     "1": {
+      "pay": 18,
+      "bonus": 5,
+      "condition": "Close the circuit in under 75s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Twin banks",
+        "type": "power",
+        "mark": "",
+        "goal": "Wake the grid",
+        "hint": "Charge either ring. Power stays on.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          75.1,
+          39.9
+         ],
+         [
+          "scout",
+          42.5,
+          45.5
+         ],
+         [
+          "siege",
+          30.8,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.5,
+          "foes": [
+           [
+            "heavy",
+            12.9,
+            22.8
+           ],
+           [
+            "scout",
+            86.5,
+            49.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 15.0,
+          "lull": 3.5,
+          "foes": [
+           [
+            "heavy",
+            53.9,
+            21.9
+           ],
+           [
+            "scout",
+            14.1,
+            60.4
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "lantern-7-0"
+       },
+       {
+        "area": "Ice dam",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break both Plows",
+        "hint": "Draw the blades one way. Flank the Plows.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          30.2,
+          42.9
+         ],
+         [
+          "scout",
+          50.0,
+          26.4
+         ],
+         [
+          "heavy",
+          72.2,
+          36.5
+         ],
+         [
+          "siege",
+          22.5,
+          23.5
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-7-1"
+       },
+       {
+        "area": "Fork station",
+        "type": "power",
+        "mark": "",
+        "goal": "Charge either end",
+        "hint": "Pick a ring. One full charge closes the line.",
+        "mortar": 0.0,
+        "rings": 2,
+        "either": true,
+        "duration": 16.0,
+        "enemies": [
+         [
+          "heavy",
+          70.4,
+          41.9
+         ],
+         [
+          "scout",
+          28.4,
+          38.3
+         ],
+         [
+          "siege",
+          19.2,
+          21.6
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            29.8
+           ],
+           [
+            "heavy",
+            85.0,
+            24.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-7-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 18,
+      "bonus": 6,
+      "condition": "Save Wick radio in under 62s",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Steam works",
+        "type": "blackout",
+        "mark": "",
+        "goal": "Cut the static",
+        "hint": "Drop the dishes 13s apart or less.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "jammer",
+          79.9,
+          44.4
+         ],
+         [
+          "jammer",
+          26.0,
+          24.9
+         ],
+         [
+          "heavy",
+          17.7,
+          49.3
+         ],
+         [
+          "scout",
+          44.6,
+          39.1
+         ],
+         [
+          "siege",
+          64.7,
+          23.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "scout",
+            13.2,
+            24.4
+           ],
+           [
+            "heavy",
+            86.8,
+            33.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-9-0"
+       },
+       {
+        "area": "Wick aerial",
+        "type": "power",
+        "mark": "",
+        "goal": "Raise the aerial",
+        "hint": "Hold the aerial ring clear of Tallow.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 12.0,
+        "enemies": [
+         [
+          "heavy",
+          21.3,
+          32.0
+         ],
+         [
+          "scout",
+          53.3,
+          41.4
+         ],
+         [
+          "scout",
+          82.9,
+          49.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 6.2,
+          "foes": [
+           [
+            "siege",
+            62.0,
+            21.3
+           ],
+           [
+            "scout",
+            13.5,
+            24.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-9-1"
+       },
+       {
+        "area": "Listening post",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Hunt both Mantas",
+        "hint": "Rush a pod. Stay off the other’s marks.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          22.5,
+          25.9
+         ],
+         [
+          "heavy",
+          47.9,
+          42.3
+         ],
+         [
+          "siege",
+          77.5,
+          24.9
+         ],
+         [
+          "scout",
+          74.0,
+          38.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            17.1,
+            35.0
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-9-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 20,
+      "bonus": 8,
+      "condition": "Lose no more than one support",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Breakwater",
+        "type": "prow",
+        "mark": "",
+        "goal": "Crack the prow",
+        "hint": "Dodge the red line. Flank as the saw fires.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          51.8,
+          32.3
+         ],
+         [
+          "scout",
+          16.8,
+          41.1
+         ]
+        ],
+        "waves": [],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-11-0"
+       },
+       {
+        "area": "Floodgate",
+        "type": "feeds",
+        "mark": "",
+        "goal": "Cut both feeds",
+        "hint": "Hit the two shield feeds. Dodge the crossfire.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          51.5,
+          27.0
+         ],
+         [
+          "jammer",
+          21.6,
+          34.7
+         ],
+         [
+          "jammer",
+          79.6,
+          35.8
+         ],
+         [
+          "heavy",
+          37.4,
+          34.3
+         ],
+         [
+          "scout",
+          56.6,
+          52.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            86.8,
+            23.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-11-1"
+       },
+       {
+        "area": "The tower",
+        "type": "tower",
+        "mark": "",
+        "goal": "Save the tower",
+        "hint": "Flank Big Bite before the third cut.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "warlord",
+          37.7,
+          31.9
+         ],
+         [
+          "heavy",
+          64.7,
+          42.2
+         ],
+         [
+          "scout",
+          83.2,
+          30.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 15.0,
+          "foes": [
+           [
+            "siege",
+            83.2,
+            24.0
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "lantern-11-2"
+       }
+      ]
+     }
     }
-   ],
-   "pushes": [],
-   "cover": [
-    [
-     30.8,
-     31.7
-    ],
-    [
-     69.2,
-     31.7
-    ],
-    [
-     50.0,
-     52.3
-    ]
-   ],
-   "relays": [],
-   "cache": [
-    20.1,
-    52.6
    ]
-  },
-  {
-   "name": "Iron Gate",
-   "goal": "Destroy the Warlord",
-   "type": "boss",
-   "pay": 20,
-   "bonus": 8,
-   "condition": "No ejections · Retreats allowed",
-   "accent": "#f37b54",
-   "mortar": 7.0,
-   "enemies": [
-    [
-     "warlord",
-     50.0,
-     30.3
-    ],
-    [
-     "turret",
-     18.0,
-     27.3
-    ],
-    [
-     "turret",
-     82.0,
-     27.3
-    ]
-   ],
-   "gun": [
-    "e0",
-    "crown",
-    0.0
-   ],
-   "waves": [],
-   "pushes": [
-    {
-     "at": 1.0,
-     "lull": 8.0,
-     "foes": [
-      [
-       "heavy",
-       26.0,
-       21.3
-      ],
-      [
-       "scout",
-       76.9,
-       21.3
-      ]
-     ]
-    }
-   ],
-   "cover": [
-    [
-     20.1,
-     55.6
-    ],
-    [
-     65.0,
-     34.7
-    ]
-   ],
-   "relays": [],
-   "cache": []
   }
- ]
+ },
+ "tallow": {
+  "scout": {
+   "hp": 132,
+   "range": 13.0
+  },
+  "heavy": {
+   "hp": 208,
+   "range": 15.0
+  },
+  "siege": {
+   "hp": 176,
+   "range": 31.0
+  },
+  "warlord": {
+   "hp": 620,
+   "range": 20.0
+  }
+ }
 };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How to play Dust Lance</title>
-<meta name="description" content="Your first fight, every order you can give, a map of all six battlefields, every gun, and what to buy first.">
+<meta name="description" content="Your first fight, every order you can give, every battlefield on both planets, every gun, and what to buy first.">
 <meta name="theme-color" content="#1c0d18">
 <meta property="og:title" content="How to play Dust Lance">
 <meta property="og:image" content="https://smithjustinn84-netizen.github.io/dust-lance-support/img/share.jpg">
@@ -126,7 +126,10 @@ td small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .basin svg{position:absolute;inset:0;width:100%;height:100%}
 .basin button{position:absolute;transform:translate(-50%,-50%);width:42%;min-height:48px;padding:5px 4px;background:#14212a;color:#f8f4e5;border:2px solid #3e5663;font:700 18px/1.1 "Barlow Condensed",sans-serif;cursor:pointer;border-radius:8px}
 .basin button[aria-pressed=true]{background:var(--gold);color:#1c0d18;border-color:#1c0d18}
+.basin.moon{background-image:url(img/lantern.webp)}
 .pick{display:flex;gap:8px;margin:14px 0 0}
+#stage{margin:0 0 12px}#stage button{line-height:1.15;padding:5px 4px}
+#world{margin:22px 0 0;max-width:420px}
 .pick button{flex:1;min-height:46px;border:2px solid var(--line);background:none;font-weight:700;cursor:pointer;border-radius:8px}
 .pick button[aria-pressed=true]{background:var(--gold);color:#1c0d18;border-color:var(--gold)}
 #fieldpic{position:relative}
@@ -146,6 +149,7 @@ td small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .grow span{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:180px}
 .grow i{width:44%;font-style:normal;font-weight:700;font-size:14px;color:#1c0d18;padding-top:4px;background:var(--sand);height:calc(var(--v)*1%)}
 .grow i+i{background:var(--gold)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 230px 230px;gap:20px 36px;align-items:start;margin-top:44px}.side h3:first-child{margin-top:0}
 .key{display:flex;gap:20px;font-size:15px;margin-top:12px}.key i{display:inline-block;width:14px;height:14px;background:var(--sand);margin-right:6px;vertical-align:-2px}.key span+span i{background:var(--gold)}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -154,7 +158,7 @@ details p{margin:0 0 16px}
 footer{background:var(--sand);color:#1c0d18;padding:30px 0}
 footer p{max-width:none;margin:4px 0}
 @media(max-width:1000px){#war{grid-template-columns:repeat(2,minmax(0,1fr))}#site{grid-column:1/-1}.doc{grid-template-columns:repeat(2,minmax(0,1fr))}.foes,.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.mechs article{grid-template-columns:150px minmax(0,1fr)}.mechs article>div:last-child{grid-column:1/-1}}
-@media(max-width:800px){.top .w,.two,.anat,.cards,dl.keys{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{max-width:380px}
+@media(max-width:800px){.side{grid-template-columns:1fr 1fr}.side>div{grid-column:1/-1}.top .w,.two,.anat,.cards,dl.keys{grid-template-columns:minmax(0,1fr)}ol.steps{grid-template-columns:minmax(0,1fr)}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{max-width:380px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0;white-space:normal!important}.stack td:first-child{font-size:19px}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}.stack td:empty{display:none}.stack .bar{display:inline}.stack .bar::before{display:none}}
 @media(max-width:600px){body{font-size:16px}section{padding:48px 0}#war{grid-template-columns:minmax(0,1fr)}dl.keys div{grid-template-columns:minmax(0,1fr);gap:2px}.mechs article{grid-template-columns:minmax(0,1fr)}.cards article{grid-template-columns:80px minmax(0,1fr);gap:14px}.cards article>img,.cards .mini{width:80px;height:80px}.cards .mini{zoom:1}.phones{gap:18px}.tri img{height:80px}.grow{gap:6px}.grow i{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -181,18 +185,18 @@ footer p{max-width:none;margin:4px 0}
 <a id="first"></a>
 <section id="start"><div class="w">
 <h2>Your first fight</h2>
-<p>Every win pays parts and often leaves a better gun behind. You fit those in the refit bay, pick the next road on the map, and go again. Beat Iron Gate, the last site, and the patrol is won.</p>
+<p>A contract crosses three battlefields, one after the other. Finishing it pays parts and often leaves a better gun behind. You fit those in the refit bay, pick the next road on the map, and go again. Beat Iron Gate, the last site, and the patrol is won.</p>
 <ol class="steps">
 <li><b>Look before you start</b><p>Nothing moves until you tap Engage. At Switchback your three pilots guard the landing pad and wait for you.</p></li>
 <li><b>Double-tap the gold target</b><p>It is the missile mech at the upper right. All three pilots attack it, and Kite sprints around to its side or back.</p></li>
 <li><b>Tap Engage</b><p>Pilots aim, fire and cool down by themselves. You decide where they stand and who they shoot.</p></li>
-<li><b>Beat the gold timer</b><p>Destroy that mech within 12 seconds and you keep its gun, the Needle rail. The rest of the fight has no clock.</p></li>
+<li><b>Beat the gold timer</b><p>Destroy that mech within 12 seconds and you keep its gun, the Needle rail. Nothing else on this field has a clock.</p></li>
 <li><b>Release a Burst</b><p>Hold the Burst button at the right edge to see how hot everybody would get. Let go for 3.6 seconds of much faster fire, or slide off to cancel.</p></li>
-<li><b>Take Cal’s advice</b><p>After the win, tap “Cal recommends” on the report. Your mechanic picks one upgrade at a time, and the first ones are free.</p></li>
+<li><b>Take Cal’s advice</b><p>After the third field, tap “Cal recommends” on the report. Your mechanic picks one upgrade at a time, and the first ones are free.</p></li>
 </ol>
 <p style="margin-top:28px"><b>Want to choose Kite’s side yourself?</b> Tap Kite, then Sprint, then Left or Right, and hold the gold target. You’ll see the route and which side of its armor Kite will hit. Let go to give the order.</p>
 <p><a href="../#battle">Watch Kite flank at Switchback</a></p>
-<div class="fact"><p>Losing costs you nothing but the attempt. Retry restarts the same fight, and Withdraw takes you back to your last report, so you can refit or change roads.</p></div>
+<div class="fact"><p>Losing costs you nothing but the attempt. Retry starts the field you’re on again, and Withdraw takes you back to your last report, so you can refit or change roads.</p></div>
 </div></section>
 
 <a id="orders"></a>
@@ -201,7 +205,7 @@ footer p{max-width:none;margin:4px 0}
 <p>Time stops while you aim. To give several orders at once, tap Pause first. Undo takes back the orders you gave while time stood still, one at a time.</p>
 <ul class="phones">
 <li><img src="img/screen-aim.webp" width="720" height="1606" alt="Dragging Bull’s card shows the route and which side of the enemy Bull will face"><b>Drag a pilot’s card</b>Shows the route before you let go. Drop it on ground to move there, or on an enemy to attack.</li>
-<li><img src="img/screen-flank.webp" width="720" height="1606" alt="After a double tap, lines show Kite running behind the missile mech"><b>Double-tap an enemy</b>Everybody attacks it, and Kite sprints around it. The label tells you which side Kite will hit.</li>
+<li><img src="img/screen-flank.webp" width="720" height="1606" alt="After a double tap, lines show Kite running behind the missile mech"><b>Double-tap an enemy</b>Everybody attacks it, and Kite sprints around it. The label tells you which side Kite will hit. Once that enemy falls, Kite goes back to Auto.</li>
 <li><img src="img/screen-line.webp" width="720" height="1606" alt="A white line across the field with a spot for each pilot"><b>Draw a line</b>Spreads the lance along it. Move your finger right away, with nobody selected. A loop makes a ring.</li>
 <li><img src="img/screen-heat.webp" width="720" height="1606" alt="Holding Burst marks each pilot who would run hot"><b>Hold Burst</b>Shows who will run hot before you commit. Slide off the button to cancel.</li>
 </ul>
@@ -213,15 +217,15 @@ footer p{max-width:none;margin:4px 0}
 <p>Some buttons only appear once you need them, so your first fight shows fewer than this one.</p>
 <div class="anat">
 <div class="phone"><img src="img/screen-fight.webp" width="720" height="1606" alt="A fight at Relay Ridge with eleven parts of the screen numbered" loading="lazy">
-<i style="left:58%;top:4.6%">1</i><i style="left:78%;top:1.8%">2</i><i style="left:42.5%;top:18.5%">3</i><i style="left:7%;top:28%">4</i><i style="left:92%;top:21%">5</i><i style="left:81%;top:63%">6</i><i style="left:12%;top:61%">7</i><i style="left:77%;top:70%">8</i><i style="left:5%;top:70%">9</i><i style="left:30%;top:79%">10</i><i style="left:24%;top:93%">11</i></div>
+<i style="left:58%;top:4.6%">1</i><i style="left:78%;top:1.8%">2</i><i style="left:40.5%;top:16%">3</i><i style="left:7%;top:27%">4</i><i style="left:93%;top:18.5%">5</i><i style="left:82%;top:55.5%">6</i><i style="left:17%;top:70.2%">7</i><i style="left:78%;top:62.2%">8</i><i style="left:3.5%;top:62.2%">9</i><i style="left:4%;top:79%">10</i><i style="left:4%;top:92.8%">11</i></div>
 <ol class="call">
-<li><b>The contract</b> and how far along you are. Tap it to read the briefing and the bonus.</li>
+<li><b>The contract</b> and how far along you are. Each of the three bars below it is one battlefield. Tap the title to read the briefing and the bonus.</li>
 <li><b>Your parts.</b> Repairs, field drops and upgrades all come out of this number.</li>
 <li><b>Enemies you can see.</b> A red diamond means your side has a lock. A gold one takes 15% more damage.</li>
 <li><b>The objective,</b> here a ring to hold. The time under it is what’s left.</li>
 <li><b>Where the next enemies land.</b> Orange chevrons mark the spot. You get three seconds of warning, so you can move somebody first.</li>
 <li><b>Your own ability,</b> Burst to begin with. It costs nothing to use.</li>
-<li><b>Your pilots’ abilities,</b> one round button each, from the second contract on. The gold ring around it shows the ultimate filling up. When it’s full, a gold button appears above.</li>
+<li><b>Your pilots’ abilities,</b> above their cards from the second contract on. The button beside each one is the ultimate. It fills with gold and lights up when it’s ready.</li>
 <li><b>Build</b> lands a machine next to your mechs.</li>
 <li><b>Messages.</b> Warnings, hints and what your pilots have to say.</li>
 <li><b>Pilot cards.</b> The blue bar is hull and the orange line is heat. The round number counts down to the pilot’s automatic skill.</li>
@@ -256,22 +260,22 @@ footer p{max-width:none;margin:4px 0}
 <p>A red circle means a shell lands there in about three seconds. It does 84 damage to everybody inside, and Kite only has 132 hull. Move out of the circle and it misses.</p>
 <p>At Iron Gate a red line runs from the circle to the turret that is aiming. Destroy that turret and the shell never comes.</p></div>
 <div><h3 id="repair">Repairs</h3>
-<p>Pilots head home by themselves at 26% hull, or sooner when incoming shots would leave them about that low. You can also send one yourself: tap them, then Repair. The first 1.5 seconds of a retreat are the safest, with 75% less damage from aimed shots.</p>
+<p>Pilots head home by themselves at 26% hull. When incoming shots would leave them about that low, they dodge first, and go back to the fight if they still have half their hull. You can also send one home yourself: tap them, then Repair. The first 1.5 seconds of a retreat are the safest, with 75% less damage from aimed shots.</p>
 <p>In the bay, each part mends 32 hull on the first visit, 24 on the second and 16 after that. With no parts left, repairs are free but slow. Then the pilot goes back to their post.</p></div>
 <div><h3>When a pilot ejects</h3>
-<p>They’re out for the rest of the fight and it costs two parts. Everybody starts the next one at full hull.</p>
+<p>They’re out until the field is won, and it costs two parts. Mule patches them up on the way to the next one, and everybody starts the next contract at full hull.</p>
 <h3>How you lose</h3>
-<p>All three pilots eject, your base is destroyed, or a hauler reaches the exit. At Relay Ridge you need two pilots standing, one for each ring.</p></div>
+<p>All three pilots eject, your base is destroyed, or a hauler reaches the exit. On the first field at Relay Ridge you need two pilots standing, one for each ring. At The Lamp, the tower falls if Big Bite cuts three of its supports.</p></div>
 </div>
 </div></section>
 
 <section id="pilots"><div class="w">
 <h2>Your pilots</h2>
-<p>Each pilot has a skill that fires by itself, and a move, an ability and an ultimate that you trigger. A double tap on a pilot uses the move without aiming. To watch all four played live, open the menu and tap Mechs in action.</p>
+<p>Each pilot has a skill that fires by itself, and a move, an ability and an ultimate that you trigger. A double tap on a pilot uses the move without aiming. To watch all four played live, open the menu and tap Live previews. Commander abilities, field drops and doctrines play there too.</p>
 <div class="mechs" id="mechs"></div>
 <h3>Abilities and ultimates</h3>
-<p>From your second contract on, each pilot also has a round button over the field. Tap it and the ability finds the best target by itself. Ripsaw, Harpoon and Longshot can miss, so for a better shot drag the button to aim and let go to fire. Time slows down while you aim, but enemies keep walking. Rocks stop all three.</p>
-<p>The gold ring around the button is the pilot’s ultimate filling up. It takes 110 seconds by itself and goes much faster in a hard fight, so expect about one a contract. Then a gold button appears. An ultimate costs 50 heat, so vent a hot pilot first. Pilots on Auto leave all of these to you.</p>
+<p>From your second contract on, each pilot also has an ability button above their card. Tap it and the ability finds the best target by itself. Ripsaw, Harpoon and Longshot can miss, so for a better shot drag the button to aim and let go to fire. Time slows down while you aim, but enemies keep walking. Rocks stop all three.</p>
+<p>The button beside it is the pilot’s ultimate, filling up with gold. It takes 110 seconds by itself and goes much faster in a hard fight, so expect about one a contract. It lights up when it’s ready. An ultimate costs 50 heat, so vent a hot pilot first. Pilots on Auto leave all of these to you.</p>
 <table class="stack"><thead><tr><th>Pilot</th><th>Ability</th><th>Ultimate</th></tr></thead><tbody id="powers"></tbody></table>
 <h3>Ranks and traits</h3>
 <p>Pilots earn 1 experience for every paid contract and 1 for every kill. They rank up at 3, 6 and 9. A Ranger’s trait is worth 8% as a Rookie and grows to 20% as an Ace, but only with a gun you recovered, not a starting one. An ejection switches the trait off for the next contract.</p>
@@ -282,7 +286,7 @@ footer p{max-width:none;margin:4px 0}
 
 <section id="auto" class="dark"><div class="w">
 <h2>Let them fight on Auto</h2>
-<p>Tap Auto and every pilot drops your orders and goes after the objective. They split up to hold relays, hunt jammers and stop haulers. Sprint, Taunt, Jump, the round buttons and your own ability stay with you.</p>
+<p>Tap Auto and every pilot drops your orders and goes after the objective. They split up to hold rings, hunt marked targets and stop haulers. Sprint, Taunt, Jump, the ability buttons and your own ability stay with you.</p>
 <p>Tap Auto again to choose a doctrine, which is how they fight when you’re not telling them what to do. It never changes how hard they hit.</p>
 <div class="doc" id="doc"></div>
 <div class="fact"><p>Not sure? Stay on Objective. In our simulated campaigns, Blitz, Focus Fire and Cull won less than Objective when used for every fight, so save them for the sites they suit.</p></div>
@@ -290,19 +294,33 @@ footer p{max-width:none;margin:4px 0}
 
 <a id="sites"></a>
 <section id="fields"><div class="w">
-<h2>The six battlefields</h2>
-<p>Tap a site to see where enemies stand, where more of them land, and how to win. From Switchback you take one of two roads to Iron Gate, and you can double back for the other sites first.</p>
+<h2>Every battlefield</h2>
+<p>Kestrel Basin has six contracts and the moon Lantern has four. Each one crosses three battlefields. Pick a contract and a field to see where enemies stand, where more of them land, and how to win.</p>
+<div class="pick" id="world" role="group" aria-label="Planet"></div>
 <div id="war">
-<div><div class="basin" id="basin"></div><div class="pick" id="pick" role="group" aria-label="Patrol"></div><p class="soft" style="font-size:15px">From Patrol 4 on, the layouts of Patrol 2 and 3 take turns.</p></div>
-<div id="fieldpic"></div>
+<div><div class="basin" id="basin"></div><div class="pick" id="pick" role="group" aria-label="Patrol"></div><p class="soft" id="later" style="font-size:15px"></p></div>
+<div><div class="pick" id="stage" role="group" aria-label="Battlefield"></div><div id="fieldpic"></div></div>
 <div id="site" aria-live="polite"></div>
 </div>
+<div class="two">
+<div><h3>Between battlefields</h3>
+<p>Once a field is won, everybody walks on to the next. On the way Mule cools the mechs and mends up to 60% of each one’s full hull, even if its pilot ejected.</p>
+<p>Your salvage, ultimates and unused field drops come along. A drop you’ve placed stays behind. The game saves at every stop, and nothing moves until you tap Engage.</p>
+<p>You get paid once, after the third field. The bonus counts for all three, and its clock stands still while you walk and plan.</p></div>
+<div><h3>Repair a site after you win it</h3>
+<p>On the map, tap a site you hold. The repair lasts until you beat that planet’s last site. On Lantern, Landfall, Long Shadow and Cold Kilns work like Switchback, Relay Ridge and Salt Kilns.</p>
+<table class="stack"><thead><tr><th>Site</th><th>What the repair does</th><th>Parts</th></tr></thead><tbody id="repairs"></tbody></table></div>
+</div>
 <h3>Which road first?</h3>
-<p>The site you take first gives you an advantage at Iron Gate. The other road is warned and gets one extra scout.</p>
-<table class="stack"><thead><tr><th>Go first to</th><th>What you get at Iron Gate</th></tr></thead><tbody id="roads"></tbody></table>
-<h3>Repair a site after you win it</h3>
-<p>On the map, tap a site you hold. The repair lasts until you beat Iron Gate.</p>
-<table class="stack"><thead><tr><th>Site</th><th>What the repair does</th><th>Parts</th></tr></thead><tbody id="repairs"></tbody></table>
+<p>The site you take first helps you in the last contract. The other road is warned and gets one extra scout, or a Skate on Lantern.</p>
+<table class="stack"><thead><tr><th>Go first to</th><th>What you get at the end</th></tr></thead><tbody id="roads"></tbody></table>
+<div class="side"><div><h3>Flying to Lantern</h3>
+<p>Lantern is a frozen moon where it’s always night. Open the menu and tap System map to fly there after any win, or before a new company’s first fight. Your pilots’ experience, parts and gear come along, and Kestrel waits for you as you left it.</p>
+<p><b>The Engineers fly it for free.</b> You don’t need to hire them, and your own team rests until you leave.</p>
+<p><b>Expect tougher machines.</b> A company called Tallow has its own Skates, Plows and Mantas there, and a boss with teeth. Enemies also grow with every boss you beat, whichever planet it was on.</p>
+<p><b>It’s shorter.</b> Three contracts win the patrol, or four if you take both roads.</p></div>
+<div class="phone"><img src="img/screen-system.webp" width="720" height="1606" alt="The system map with Kestrel and Lantern" loading="lazy"></div>
+<div class="phone"><img src="img/screen-lantern.webp" width="720" height="1606" alt="A fight at Landfall. Two red circles show where the Manta’s rockets will land" loading="lazy"></div></div>
 </div></section>
 
 <section id="enemies" class="dark"><div class="w">
@@ -312,15 +330,15 @@ footer p{max-width:none;margin:4px 0}
 
 <section id="drops"><div class="w">
 <h2>Field drops</h2>
-<p>A field drop is a machine you land in the middle of a fight. Tap Build, pick one, and mark clear ground within 13 m of a friendly unit. You bring three kinds and place one per contract. Enemies shoot at it, so it also draws fire away from your pilots.</p>
+<p>A field drop is a machine you land in the middle of a fight. Tap Build, pick one, and mark clear ground within 13 m of a friendly unit. You bring three kinds and place one per contract, so choose which of the three fields needs it most. The Engineers place two. Enemies shoot at it, so it also draws fire away from your pilots.</p>
 <div class="cards" id="dropcards"></div>
-<p>Unlock the Jammer after Salt Kilns and the Barricade after Red Divide, or either one after Iron Gate. Choose your three under Refit, then Lance, then Field drops.</p>
+<p>You can unlock the Jammer after Salt Kilns or Cold Kilns and the Barricade after Red Divide, or both after your first boss. Choose your three under Refit, then Lance, then Field drops.</p>
 </div></section>
 
 <section id="abilities" class="dark"><div class="w">
 <h2>Your own abilities</h2>
 <p>One ability belongs to you and not to a pilot. You start with Burst and earn the rest by playing, the Airstrike with your first win. Only one comes along to a fight. Choose it between fights under Refit, then Lance, then Ability.</p>
-<p>Match it to the next fight. Relay Ridge and The Long Cut throw many enemies at you at once, so take one that is best against crowds. Iron Gate has the Warlord, so take one that is best against bosses. The Warlord, haulers and turrets count as big targets.</p>
+<p>Match it to the next fight. Relay Ridge, The Long Cut and Long Shadow throw many enemies at you at once, so take one that is best against crowds. Iron Gate and The Lamp end with a boss, so take one that is best against bosses. Bosses, haulers and turrets count as big targets.</p>
 <div class="cards" id="calls"></div>
 <p>They recharge in 30 seconds, the Airstrike in 18. The Supply drop works once per contract. Burst is ready from the start, the Supply drop 4 seconds into a fight and the others after 8.</p>
 </div></section>
@@ -333,6 +351,7 @@ footer p{max-width:none;margin:4px 0}
 <p>Each mech carries one gun and up to two modules. Every mech has a weight limit, so a bigger gun may mean a module less.</p>
 <ul class="plain">
 <li><b>Swapping guns is free.</b> You own one of each gun you recover, and none is ever lost.</li>
+<li><b>Nothing sells by accident.</b> Tap a card with a price, then the gold Buy button below it.</li>
 <li><b>Modules are yours for good.</b> Tap a fitted one to store it, and put it back at no cost.</li>
 <li><b>“Burst heat” warns you.</b> At 100% that mech shuts down during a full Burst.</li>
 <li><b>Presets</b> on the Lance page save up to three setups for the whole lance.</li>
@@ -349,9 +368,9 @@ footer p{max-width:none;margin:4px 0}
 <table class="stack"><thead><tr><th>Mount</th><th>What it does</th><th>Parts</th></tr></thead><tbody id="mounts"></tbody></table>
 <h3>Long-term upgrades</h3>
 <table class="stack"><thead><tr><th>Upgrade</th><th>What each step adds</th><th>Parts</th><th>On sale from</th></tr></thead><tbody>
-<tr><td>Move levels</td><td>The pilot’s move recharges 10% faster. Sprint also lasts 0.3 s longer, Taunt lasts 0.5 s longer and blocks 5 points more, and Jump reaches 1.5 m farther. Five levels each.</td><td class="n">25, then 10 more each time</td><td>Your first Iron Gate win</td></tr>
-<tr><td>Your ability</td><td>One level counts for whichever ability you bring. The Airstrike gains 25% damage a level, for example, and Burst recharges 10% faster.</td><td class="n">25, then 10 more each time</td><td>Your first Iron Gate win</td></tr>
-<tr><td>Marks</td><td>10% more damage and 6% more hull for one mech, with no weight. There’s no last Mark.</td><td class="n">30, then 5 more each time</td><td>Your second Iron Gate win</td></tr>
+<tr><td>Move levels</td><td>The pilot’s move recharges 10% faster. Sprint also lasts 0.3 s longer, Taunt lasts 0.5 s longer and blocks 5 points more, and Jump reaches 1.5 m farther. Five levels each.</td><td class="n">25, then 10 more each time</td><td>Your first boss</td></tr>
+<tr><td>Your ability</td><td>One level counts for whichever ability you bring. The Airstrike gains 25% damage a level, for example, and Burst recharges 10% faster.</td><td class="n">25, then 10 more each time</td><td>Your first boss</td></tr>
+<tr><td>Marks</td><td>10% more damage and 6% more hull for one mech, with no weight. There’s no last Mark.</td><td class="n">30, then 5 more each time</td><td>Your second boss</td></tr>
 </tbody></table>
 </div></section>
 
@@ -366,9 +385,9 @@ footer p{max-width:none;margin:4px 0}
 <div class="two">
 <div><h3>Earning them</h3>
 <ul class="plain">
-<li><b>Contract pay.</b> 9 parts at Switchback, rising to 20 at Iron Gate.</li>
-<li><b>The bonus.</b> Every site has one, for 4 to 8 extra parts. The table below lists them.</li>
-<li><b>Wrecks.</b> Your drone, Pip, brings back 2 parts from a scout, 7 from the Warlord and 3 from everything else. Each wreck also adds 1 to the report.</li>
+<li><b>Contract pay.</b> 9 parts at Switchback, rising to 20 at Iron Gate and The Lamp. You get it after the third field.</li>
+<li><b>The bonus.</b> Every contract has one, for 4 to 8 extra parts. The table below lists them.</li>
+<li><b>Wrecks.</b> Your drone, Pip, brings back 2 parts from a scout, 7 from a boss and 3 from everything else. Each wreck also adds 1 to the report.</li>
 <li><b>Crates.</b> Some battlefields have one with 3 parts. Pip fetches it.</li>
 </ul></div>
 <div><h3>Spending them</h3>
@@ -385,20 +404,21 @@ footer p{max-width:none;margin:4px 0}
 
 <section id="patrols" class="dark"><div class="w">
 <h2>Later patrols</h2>
-<p>Beat Iron Gate and you can set out again. Your pilots, guns, modules, upgrades and parts come with you. The enemies move to new positions and get tougher every time, and the story goes on.</p>
+<p>Beat Iron Gate and you can set out again, or fly to Lantern. Your pilots, guns, modules, upgrades and parts come with you. The enemies move to new positions and get tougher every time, and the story goes on.</p>
 <div class="grow" id="grow"></div>
 <div class="key"><span><i></i>Enemy hull</span><span><i></i>Enemy damage</span></div>
-<p class="soft" style="font-size:15px">Percent of what it was on Patrol 1. It keeps growing after Patrol 6.</p>
+<p class="soft" style="font-size:15px">Percent of what it was on Patrol 1. A boss you beat on Lantern counts as a patrol too. It keeps growing after Patrol 6.</p>
 <h3>What opens up when</h3>
 <table class="stack"><thead><tr><th>After you win</th><th>You get</th></tr></thead><tbody>
 <tr><td>Switchback</td><td>The basin map, the refit bay and the Airstrike</td></tr>
-<tr><td>Salt Kilns</td><td>The Jammer field drop, for 20 parts</td></tr>
+<tr><td>Salt Kilns, or Cold Kilns on Lantern</td><td>The Jammer field drop, for 20 parts</td></tr>
 <tr><td>Red Divide</td><td>The Barricade field drop, for 20 parts</td></tr>
-<tr><td>Iron Gate</td><td>The Engineers, move and ability levels, and both field drops</td></tr>
-<tr><td>Iron Gate on Patrol 2</td><td>Marks, and Ram for hire</td></tr>
+<tr><td>Your first boss, at Iron Gate or The Lamp</td><td>The Engineers, move and ability levels, and both field drops</td></tr>
+<tr><td>Your second boss</td><td>Marks</td></tr>
+<tr><td>Iron Gate on Kestrel’s second patrol</td><td>Ram for hire</td></tr>
 </tbody></table>
 <p>From Patrol 2 on, a side or rear hit on the Warlord cracks its front plate for 2.5 seconds. During that time the Hammer 90 goes straight through it. The Crown breaker always does.</p>
-<p>Each battlefield also has something hidden on it. Look around while you plan.</p>
+<p>The first field of most contracts also has something hidden on it, and so do Iron Gate and the tower at The Lamp. Look around while you plan.</p>
 </div></section>
 
 <section id="help"><div class="w">
@@ -408,14 +428,15 @@ footer p{max-width:none;margin:4px 0}
 <details><summary>A pilot suddenly stopped moving</summary><p>They overheated and restart after 3.6 seconds. If you bring Burst, hold it before you use it and look for “Hot!” on the cards. A Radiator cools that mech 65% faster.</p></details>
 <details><summary>Pike barely does any damage</summary><p>Pike is probably too close. Keep at least 8 m between Pike and the target, and point Pike at heavies. If the target is behind rock, get Kite near it or drop a Relay.</p></details>
 <details><summary>The relays won’t link</summary><p>Both rings need a pilot, and no enemy mech may stand in either. Your progress stays when a ring is contested. Once no enemy is left, it runs three times faster.</p></details>
+<details><summary>A ring won’t fill up</summary><p>No enemy mech may stand in it. What you’ve charged so far stays, so clear the ring and carry on. A second pilot in the ring makes it 45% faster.</p></details>
 <details><summary>Mule keeps getting destroyed</summary><p>The missile mech that lands at 11 seconds is what kills it. It hits every 9 seconds and the third rocket is the last. Send Kite and Pike at it the moment it lands. Bull’s Taunt pulls scouts off Mule.</p></details>
 <details><summary>The haulers get away</summary><p>Hit them from the side or back, because the front soaks up half the damage. Leave somebody in the second lane, where the other one arrives at 12 seconds.</p></details>
 <details><summary>I can’t hurt the Warlord</summary><p>You’re hitting its front, or it has sealed itself. While Bull holds its attention, bring Kite around to the side. When it falls back below 45% hull and seals its armor, repair and beat its escort. Then it comes out again.</p></details>
 <details><summary>Later patrols got too hard</summary><p>Enemies grow every patrol, so your lance has to as well. Put spare parts into Marks and levels, the cheapest first. If one site stops you, try another field drop or ability there.</p></details>
-<details><summary>My pilots ignore my orders</summary><p>Tapping Auto drops every order you gave, so give them again after it. A badly damaged pilot also breaks off to get repaired.</p></details>
+<details><summary>My pilots ignore my orders</summary><p>Tapping Auto drops every order you gave, so give them again after it. A badly damaged pilot also breaks off to get repaired, and one under heavy fire dodges first.</p></details>
 </div></div></section>
 </main>
-<footer><div class="w"><p><b>This guide covers Dust Lance as of December 24, 2026.</b> The numbers, positions and pictures come straight from the game.</p>
+<footer><div class="w"><p><b>This guide covers Dust Lance as of December 26, 2026.</b> The numbers, positions and pictures come straight from the game.</p>
 <p class="links">© 2026 Justin Smith. <a href="../team/">Meet the team</a> <a href="../#help">Get help</a> <a href="../privacy/">Privacy policy</a></p></div></footer>
 <script src="data.js"></script>
 <script>
@@ -447,50 +468,77 @@ const bar=(v,max,t)=>`<span class="bar" style="--v:${v/max}">${t}</span>`;
 put('mechs',G.crews.kestrel.mechs.map(m=>{const u=U[m.kind],f=G.frames[m.kind];return `<article style="--c:var(--ink)">${pic(m.model,m.name)}<div><h3>${m.name}</h3><p><b>${m.skill}</b> fires by itself every ${m.cooldown} seconds. ${SKILL[m.skill]}</p><p><b>${MOVE[m.model][0]}</b> is yours to use. ${MOVE[m.model][1]}</p></div><div><div class="who">${pic('face_'+FACE[m.model],m.who)}<p><b>${m.who}, ${m.role.toLowerCase()}</b><br>${m.quirk}: ${m.bonus}</p></div>${[['Hull',u.hp,236,u.hp],['Speed',u.speed,7.5,u.speed+' m/s'],['Sight',u.vision,21,u.vision+' m'],['Carries',f.capacity,12,f.capacity+' t']].map(([a,v,x,t])=>`<div class="stat"><b>${a}</b>${bar(v,x,t)}</div>`).join('')}</div></article>`}).join(''));
 {const e=G.crews.engineers,r=G.mercs[0];
 put('powers',[...G.crews.kestrel.mechs,r,...e.mechs].map(m=>`<tr><td><b>${m.name}</b></td><td><b>${m.ability.name}.</b> ${m.ability.text}<br><span class="soft">${m.ability.heat} heat, back after ${m.ability.cooldown} seconds</span></td><td><b>${m.ultimate.name}.</b> ${m.ultimate.text}</td></tr>`).join(''));
-put('teamline',`Win Iron Gate and you can hire the ${e.name} for ${e.price} parts. They bring two field drops per contract instead of one and fire 20% faster within 11 m of a landed drop, up to 35% as Aces, but they have no traits. Your guns and modules stay with each mech, so you can switch teams between fights for free. Pilots keep their experience while they sit out.`);
-put('crew',[...e.mechs,r].map(m=>`<div>${pic(m.model,m.name,'m')}<b>${m.name}</b><p>${m.who}, in ${m===r?'Bull':KIND[m.kind]}’s place.</p><p>${m===r?`${r.price} parts, once you win Iron Gate on Patrol 2. She has no Guard. She charges enemies 5 to 20 m away instead, hits through front armor and stops them firing for a moment. She also swaps Taunt for jump jets.`:`Works like ${KIND[m.kind]}: ${m.skill}, and ${MOVE[KIND[m.kind].toLowerCase()][0]} as the move.`}</p><p class="soft">${m.bio}</p></div>`).join(''))}
+put('teamline',`Beat a boss on either planet and you can hire the ${e.name} for ${e.price} parts. On Lantern they fly with you for free. They bring two field drops per contract instead of one and fire 20% faster within 11 m of a landed drop, up to 35% as Aces, but they have no traits. Your guns and modules stay with each mech, so you can switch teams between fights for free. Pilots keep their experience while they sit out.`);
+put('crew',[...e.mechs,r].map(m=>`<div>${pic(m.model,m.name,'m')}<b>${m.name}</b><p>${m.who}, in ${m===r?'Bull':KIND[m.kind]}’s place.</p><p>${m===r?`${r.price} parts, once you win Iron Gate on Kestrel’s second patrol. She has no Guard. She charges enemies 5 to 20 m away instead, hits through front armor and stops them firing for a moment. She also swaps Taunt for jump jets.`:`Works like ${KIND[m.kind]}: ${m.skill}, and ${MOVE[KIND[m.kind].toLowerCase()][0]} as the move.`}</p><p class="soft">${m.bio}</p></div>`).join(''))}
 
 const DOC={objective:'Good everywhere. This is what Auto does unless you change it.',blitz:'Good at Red Divide, where haulers and heavies have thick fronts.',overwatch:'Good at Salt Kilns, and for fights where enemies come to you anyway.',focus:'Good at Salt Kilns and Iron Gate. Poor at protecting Mule on The Long Cut.',cull:'Good for cleaning up when many enemies are already damaged.'};
 put('doc',G.doctrines.map(d=>`<div><b>${d.name}</b><p>${d.copy}</p><p class="soft">${DOC[d.id]}</p></div>`).join(''));
 
 /* battlefields */
-const HOW=[
- ['Destroy every enemy.','Double-tap the gold missile mech first. It has the longest reach, and its gun is the only one on a clock.','More enemies land at 10 seconds, so pull back behind a barricade once the first group is down.'],
- ['Keep both rings clear for 32 seconds in total, with a pilot in each.','Send Bull to one ring and the other two to the opposite one.','Two more groups answer your progress, each after a quiet three seconds. Once the field is empty, the link runs three times faster.'],
- ['Keep Mule, your workshop, alive for 44 seconds.','A missile mech lands at 11 seconds and fires at Mule every 9. Its third hit destroys Mule, so go after it at once.','Scouts run straight for Mule. Bull’s Taunt pulls them away.'],
- ['Destroy both jammers, then clear the field.','Jammers only show up close: within 10 m in plain sight, within 15 m of Kite’s Scan, or near a Relay.','When both are down you get nine quiet seconds. Repair before the last two scouts land.'],
- ['Stop both haulers before either reaches the striped exit.','Attack from the side or back, since the front soaks up 52% of the damage.','The second hauler enters the opposite lane at 12 seconds. When one is six seconds from the exit, it turns red.'],
- ['Destroy the Warlord.','Its front blocks 82%. Let Bull hold its attention while Kite and Pike hit the side and back.','Below 45% hull it falls back to the gate and seals its armor. Use that pause to repair, or to take out the turrets. It comes out again once its escort falls, or 14 seconds after the escort lands.']];
-let site=0,lap=0;
-const groups=(c)=>[...c.waves.map(w=>[w.foes,`${n(w.at)} s`,`${n(w.at)} seconds in`]),...c.pushes.map(p=>[p.foes,c.type==='link'?`${n(p.at)} s held`:c.type==='jam'?'Last push':'Escort',c.type==='link'?`After ${n(p.at)} seconds of holding both rings, and a ${n(p.lull)} second pause`:c.type==='jam'?`${n(p.lull)} seconds after the second jammer falls`:`${n(p.lull)} seconds after it falls back to the gate`])];
-const list=f=>{const c={};f.forEach(e=>c[e[0]]=(c[e[0]]||0)+1);return Object.entries(c).map(([k,q])=>k==='warlord'?FOE[k]:s1(q,FOE[k])).join(', ')};
+const P=G.planets,TALLOW={scout:'Skate',heavy:'Plow',siege:'Manta',warlord:'Big Bite',jammer:'dish'};
+/* the original field of each contract. The game describes the others in one line of its own, and every type has its rules in TYPE */
+const HOW={kestrel:{
+ 0:['Destroy every enemy.','Double-tap the gold missile mech first. It has the longest reach, and its gun is the only one on a clock.','More enemies land at 10 seconds, so pull back behind a barricade once the first group is down.'],
+ 1:['Keep both rings clear for 32 seconds in total, with a pilot in each.','Send Bull to one ring and the other two to the opposite one.','Two more groups answer your progress, each after a quiet three seconds. Once the field is empty, the link runs three times faster.'],
+ 2:['Keep Mule, your workshop, alive for 44 seconds.','A missile mech lands at 11 seconds and fires at Mule every 9. Its third hit destroys Mule, so go after it at once.','Scouts run straight for Mule. Bull’s Taunt pulls them away.'],
+ 3:['Destroy both jammers, then clear the field.','Jammers only show up close: within 10 m in plain sight, within 15 m of Kite’s Scan, or near a Relay.','When both are down you get nine quiet seconds. Repair before the last two scouts land.'],
+ 4:['Stop both haulers before either reaches the striped exit.','Attack from the side or back, since the front soaks up 52% of the damage.','The second hauler enters the opposite lane at 12 seconds. When one is six seconds from the exit, it turns red.'],
+ 5:['Destroy the Warlord.','Its front blocks 82%. Let Bull hold its attention while Kite and Pike hit the side and back.','Below 45% hull it falls back to the gate and seals its armor. Use that pause to repair, or to take out the turrets. It comes out again once its escort falls, or 14 seconds after the escort lands.']}};
+const TYPE={
+ hunt:c=>[`${c.goal}. You can leave everybody else alive.`],
+ power:c=>[`${c.goal}. Stand in ${c.rings>1?(c.either?'either ring. One is enough':'both rings, in any order'):'the ring'}, and keep enemies out.`,`A ring takes ${n(c.duration)} seconds with one pilot and goes 45% faster for each extra one. It keeps its charge when you leave.`],
+ survey:()=>['Destroy the Manta, then hold the ring around its wreck for 5 clear seconds.','The Engineers wait two seconds before they push. Tap Auto to go early.','Two red circles mark where the Manta’s rockets will land. Step off both, or rush within 8 m, where it can’t fire them.'],
+ blackout:()=>['Knock out both radio dishes within 13 seconds of each other.','Damage both first, then drop one. You get a lock on the other.','Miss the window and the fallen dish restarts at 40% hull.'],
+ prow:()=>['Break Big Bite’s prow, and it runs.','A red line shows where its saw will hit. Once the line appears it stays put for 1.6 seconds, so step sideways.','Hit the side while the saw is out, because the body can’t turn then.'],
+ feeds:()=>['Destroy the two dishes that feed Big Bite’s shield.','Red lines cross the field from both. Destroying a dish takes its line away.','You can’t hurt Big Bite until both are down.'],
+ tower:()=>['Destroy Big Bite before it cuts three of the tower’s four supports.','Sparks show which support it’s cutting. Its armor faces that support, so go around and hit its back.','A stun stops the cut. Lose no more than one support and you earn the bonus.']};
+const JOB={link:'relay',power:'ring'};
+let world='kestrel',site=0,lap=0,stage=0;
+const name=(k)=>world==='lantern'&&TALLOW[k]?TALLOW[k]:FOE[k];
+const some=(q,k)=>s1(q,name(k)).replace(/dishs$/,'dishes');
+const groups=(c)=>[...c.waves.map(w=>[w.foes,`${n(w.at)} s`,`${n(w.at)} seconds in`]),...c.pushes.map(p=>[p.foes,JOB[c.type]?`${n(p.at)} s held`:c.type==='jam'?'Last push':'Escort',c.type==='link'?`After ${n(p.at)} seconds of holding both rings, and a ${n(p.lull)} second pause`:c.type==='power'?`After ${n(p.at)} seconds of charging, and a ${n(p.lull)} second pause`:c.type==='jam'?`${n(p.lull)} seconds after the second jammer falls`:`${n(p.lull)} seconds after it falls back to the gate`])];
+const list=f=>{const c={};f.forEach(e=>c[e[0]]=(c[e[0]]||0)+1);return Object.entries(c).map(([k,q])=>k==='warlord'?name(k):some(q,k)).join(', ')};
+const press=(id,on)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(on)));
+const choice=(v,t)=>`<button type="button" data-v="${v}">${t}</button>`;
 function show(){
- const c=G.contracts[lap*6+site],gun=G.guns.find(g=>g.id===c.gun[1]);
- $('basin').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===site));
- $('pick').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lap));
+ const job=P[world].patrols[lap][site],c=job.fields[stage],gun=G.guns.find(g=>g.id===job.gun.gun),own=P[world].sites.find(s=>s.id===site).name;
+ const first=site===5?2:0; /* the last contract ends on its original field, the others begin with it */
+ const how=(stage===first&&HOW[world]?.[site])||[...TYPE[c.type](c),...(c.type==='hunt'?[c.hint]:[])];
+ put('stage',job.fields.map((f,i)=>choice(i,`${i+1}. ${f.area}`)).join(''));
+ press('world',world);press('basin',site);press('pick',lap);press('stage',stage);
  /* landings close to each other share one label */
- const tags=[],cap=k=>FOE[k][0].toUpperCase()+FOE[k].slice(1);
+ const tags=[],cap=k=>name(k)[0].toUpperCase()+name(k).slice(1);
  groups(c).forEach(([f,t])=>f.forEach(([k,x,y])=>{const o=tags.find(o=>Math.abs(o.x-x)<17&&Math.abs(o.y-y)<7);o?o.t.push(`${cap(k)}, ${t}`):tags.push({x,y,t:[`${cap(k)}, ${t}`]})}));
  /* the game numbers enemies in the order they arrive, so the one with the gun may land later */
- const carrier=[...c.enemies,...c.waves.flatMap(w=>w.foes)][+c.gun[0].slice(1)];
- put('fieldpic',`<img src="img/field${lap*6+site}.webp" width="824" height="1280" alt="${c.name} at the start of the fight on Patrol ${lap+1}">`
+ const carrier=stage===first?[[...c.enemies,...c.waves.flatMap(w=>w.foes)][+job.gun.id.slice(1)]]:[];
+ put('fieldpic',`<img src="img/field-${c.picture}.webp" width="720" height="1118" alt="${own}, field ${stage+1}: ${c.area} at the start of the fight on Patrol ${lap+1}">`
  +tags.map(({x,y,t})=>`<span style="left:${Math.min(80,Math.max(20,x))}%;top:${Math.max(3,y)}%">${t.join('<br>')}</span>`).join('')
- +[carrier].map(e=>`<span class="gun" style="left:${Math.min(84,Math.max(16,e[1]))}%;top:${e[2]+4}%">${gun.name}</span>`).join(''));
- put('site',`<h3>${c.name}</h3><ul class="plain"><li><b>To win.</b> ${HOW[site][0]}</li><li>${HOW[site][1]}</li><li>${HOW[site][2]}</li>
+ +carrier.map(e=>`<span class="gun" style="left:${Math.min(84,Math.max(16,e[1]))}%;top:${e[2]+4}%">${gun.name}</span>`).join(''));
+ put('site',`<h3>${own}</h3><p class="soft" style="margin:4px 0 0;font-weight:600">Field ${stage+1} of 3: ${c.area}</p><ul class="plain"><li><b>To win.</b> ${how[0]}</li>${how.slice(1).map(t=>`<li>${t}</li>`).join('')}
  <li><b>At the start:</b> ${list(c.enemies)}</li>${groups(c).map(([f,,w])=>`<li><b>${w}:</b> ${list(f)}</li>`).join('')}
  ${c.mortar?`<li><b>Artillery</b> fires every ${n(c.mortar)} seconds.</li>`:''}
- <li><b>Gun to win:</b> ${gun.name}. ${c.gun[2]?`Destroy the gold target within ${n(c.gun[2])} seconds of the start.`:'Beat the Warlord, with no time limit.'}</li>
- <li><b>Pays</b> ${c.pay} parts${c.cache.length?', plus a crate with 3':''}.</li></ul>`);
+ ${carrier.length?`<li><b>Gun to win:</b> ${gun.name}. ${job.gun.limit?`Destroy the gold target within ${n(job.gun.limit)} seconds of the start.`:'Beat the boss, with no time limit.'}</li>`:''}
+ ${c.crate?'<li><b>Crate:</b> 3 parts. Pip fetches it.</li>':''}
+ <li><b>The contract pays</b> ${job.pay} parts after the third field, and ${job.bonus} more for the bonus.</li></ul>`);
 }
-put('basin',`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${G.links.map(([a,b])=>`<path d="M${G.sites[a].x} ${G.sites[a].y}L${G.sites[b].x} ${G.sites[b].y}" stroke="#1c0d18" stroke-width="7" vector-effect="non-scaling-stroke"/><path d="M${G.sites[a].x} ${G.sites[a].y}L${G.sites[b].x} ${G.sites[b].y}" stroke="#ffbc46" stroke-width="3" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`+G.sites.map((s,i)=>`<button type="button" id="site${i}" style="left:${s.x}%;top:${s.y}%">${G.contracts[i].name}</button>`).join(''));
-put('pick',[1,2,3].map(i=>`<button type="button" id="lap${i}">Patrol ${i}</button>`).join(''));
-$('basin').addEventListener('click',e=>{const b=e.target.closest('button');if(b){site=+b.id.slice(4);show()}});
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lap=b.id.slice(3)-1;show()}});
-show();
-put('roads',[1,2].map(i=>`<tr><td>${G.contracts[i].name}</td><td>${G.advantage[i]}</td></tr>`).join(''));
-put('repairs',G.sites.slice(0,5).map((s,i)=>`<tr><td>${G.contracts[i].name}</td><td>${s.effect.replace(/(\d)s\b/g,'$1 seconds')}</td><td class="n">${i?5:2}</td></tr>`).join(''));
+function chart(){
+ const at=Object.fromEntries(P[world].sites.map(s=>[s.id,s])),line=([a,b],c)=>`<path d="M${at[a].x} ${at[a].y}L${at[b].x} ${at[b].y}" ${c} vector-effect="non-scaling-stroke"/>`;
+ $('basin').classList.toggle('moon',world==='lantern');
+ put('basin',`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${P[world].links.map(l=>line(l,'stroke="#1c0d18" stroke-width="7"')+line(l,'stroke="#ffbc46" stroke-width="3" stroke-dasharray="7 6"')).join('')}</svg>`+P[world].sites.map(s=>`<button type="button" data-v="${s.id}" style="left:${s.x}%;top:${s.y}%">${s.name}</button>`).join(''));
+ put('pick',P[world].patrols.map((_,i)=>choice(i,`Patrol ${i+1}`)).join(''));
+ $('later').textContent=world==='kestrel'?'From Patrol 4 on, the layouts of Patrol 2 and 3 take turns.':'From Patrol 3 on, the two layouts take turns.';
+}
+const tap=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){const v=b.dataset.v;f(v);show();if(!b.isConnected)$(id).querySelector(`[data-v="${v}"]`).focus()}});
+put('world',Object.entries(P).map(([id,p])=>choice(id,p.map)).join(''));
+tap('world',v=>{world=v;site=0;lap=0;stage=0;chart()});
+tap('basin',v=>{site=+v;stage=0});
+tap('pick',v=>{lap=+v});
+tap('stage',v=>{stage=+v});
+chart();show();
+put('roads',[['kestrel',1,1],['kestrel',2,2],['lantern',1,1],['lantern',3,2]].map(([w,i,lead])=>`<tr><td>${P[w].sites.find(s=>s.id===i).name}</td><td>${P[w].advantage[lead]}</td></tr>`).join(''));
+put('repairs',P.kestrel.sites.slice(0,5).map(s=>`<tr><td>${s.name}</td><td>${s.effect.replace(/(\d)s\b/g,'$1 seconds')}</td><td class="n">${s.id?5:2}</td></tr>`).join(''));
 
-put('foes',[['scout','Scout','Fast and fragile, and runs for your weak spots.','Bull. A good matchup, and it can’t hurt Bull much.'],['heavy','Heavy','Slow, tough, with a thick front.','Pike from a distance, or anybody from behind.'],['siege','Missile mech','Fires over rocks from 28 m away.','Kite. Get close, where its missiles do little.'],['turret','Turret','Never moves. At Iron Gate it also aims the artillery.','Pike from outside its 17 m reach.'],['jammer','Jammer','Hides itself and cuts how far you can see. It has no gun.','Whoever is closest. Get within 10 m.'],['hauler','Hauler','Unarmed. It just drives for the exit.','Kite and Bull, from the side or back.'],['warlord','Warlord','Huge, slow to turn, and nearly unhurtable from the front.','Bull in front, everybody else behind it.']].map(([k,a,b,c])=>`<div>${pic('foe_'+k,a)}<b>${a}</b><p>${b}</p><p><b style="font:inherit;font-weight:700">Send:</b> ${c}</p><p class="soft">${U[k].hp} hull${U[k].range?`, reaches ${U[k].range} m`:''}</p></div>`).join('')+'<div><b>About those numbers</b><p class="soft">Hull is the basic value. Each site makes its enemies a little weaker or stronger, and every patrol makes them tougher.</p></div>');
+put('foes',[['scout','Scout','Fast and fragile, and runs for your weak spots.','Bull. A good matchup, and it can’t hurt Bull much.'],['heavy','Heavy','Slow, tough, with a thick front.','Pike from a distance, or anybody from behind.'],['siege','Missile mech','Fires over rocks from 28 m away.','Kite. Get close, where its missiles do little.'],['turret','Turret','Never moves. At Iron Gate it also aims the artillery.','Pike from outside its 17 m reach.'],['jammer','Jammer','Hides itself and cuts how far you can see. It has no gun.','Whoever is closest. Get within 10 m.'],['hauler','Hauler','Unarmed. It just drives for the exit.','Kite and Bull, from the side or back.'],['warlord','Warlord','Huge, slow to turn, and nearly unhurtable from the front.','Bull in front, everybody else behind it.']].map(([k,a,b,c])=>`<div>${pic('foe_'+k,a)}<b>${a}</b><p>${b}</p><p><b style="font:inherit;font-weight:700">Send:</b> ${c}</p><p class="soft">${U[k].hp} hull${U[k].range?`, reaches ${U[k].range} m`:''}</p></div>`).join('')+[['scout','Skate','Lantern’s scout. Hunts pilots who are on their own.','Two pilots side by side. Its shots add 6 heat unless a second pilot is within 7 m.'],['heavy','Plow','Its blade blocks 54% from the front, whichever way the gun points.','Crab in front, Heron around the blade for 1.75 times the damage, or 2.2 from behind.'],['siege','Manta','Fires rockets at two marked spots, and backs away when you rush it.','Anybody fast. Closer than 8 m, it can’t fire its rockets.'],['warlord','Big Bite','The boss on Lantern. Its saw follows a red line.','Everybody, from the side or back. Step off the line first.']].map(([k,a,b,c])=>`<div>${pic('tallow_'+k,a)}<b>${a}</b><p>${b}</p><p><b style="font:inherit;font-weight:700">Send:</b> ${c}</p><p class="soft">${G.tallow[k].hp} hull, reaches ${G.tallow[k].range} m</p></div>`).join('')+'<div><b>About those numbers</b><p class="soft">Hull is the basic value. Each field makes its enemies a little weaker or stronger, and every patrol makes them tougher.</p></div>');
 
 const USE={turret:'Useful anywhere, above all at Red Divide and Iron Gate.',sensor:'Best at Salt Kilns, or when Pike carries missiles.',beacon:'For hot guns and frequent Bursts.',scrambler:'Best on The Long Cut and Red Divide. It doesn’t slow artillery.',barricade:'For any fight where you hold a line. Rockets and artillery still go over it.'};
 put('dropcards',G.drops.map(d=>`<article>${pic('drop_'+d.kind,d.name)}<div><b>${d.name}</b><p>${d.copy}</p><p>${USE[d.kind]}</p><p class="soft">${d.price} parts to place${d.unlock?`, and ${d.unlock} to unlock`:''}</p></div></article>`).join(''));
@@ -498,15 +546,16 @@ const CALL={burst:'It lasts 3.6 seconds and is back after 30. It needs no aim.',
 put('calls',G.calls.map(c=>`<article>${mini(c.id,96)}<div><b>${c.name}</b><p>${c.copy} ${CALL[c.id]}</p><p><b style="font:inherit;font-weight:700">${G.roles[c.role]}.</b></p><p class="soft">${c.feat?'To earn it: '+c.feat[0].toLowerCase()+c.feat.slice(1)+'.':'Yours from the start.'}</p></div></article>`).join(''));
 
 const cost=i=>G.mods.find(m=>m.id===i).cost;
-put('order',[['The free guns','Wasp on Kite, Hammer on Bull and Comet on Pike. They come from ordinary wrecks. Fit Fang on Kite when you find it.'],['Hot coils on Pike',`${cost('coil')} parts`],['A Radiator on Pike',`${cost('sink')} parts`],['Hot coils on Kite',`${cost('coil')} parts`],['Ablative plate on Bull',`${cost('armor')} parts`],['Radiators on Bull and Kite',`${cost('sink')} parts each`],['A lighter mount',`Split magazine for Tempest (${G.mounts.siege.cost} parts) or Recoil frame for Crown (${G.mounts.heavy.cost} parts)`]].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join(''));
+put('order',[['The free guns','Wasp on Kite, Hammer on Bull and Comet on Pike. They come from ordinary wrecks. Fit Fang on Kite when you find it. Until then, a Needle rail or Static lance beats the Wasp.'],['Hot coils on Pike',`${cost('coil')} parts`],['A Radiator on Pike',`${cost('sink')} parts`],['Hot coils on Kite',`${cost('coil')} parts`],['Ablative plate on Bull',`${cost('armor')} parts`],['Radiators on Bull and Kite',`${cost('sink')} parts each`],['A lighter mount',`Split magazine for Tempest (${G.mounts.siege.cost} parts) or Recoil frame for Crown (${G.mounts.heavy.cost} parts)`]].map(([a,b])=>`<li><b>${a}.</b> ${b}</li>`).join(''));
 put('mods',G.mods.map(m=>`<tr><td><span class="g">${mini(m.id)}${m.name}</span></td><td>${m.copy}</td><td>${m.frames.length?m.frames.map(k=>KIND[k]).join(', '):'Anybody'}</td><td class="n">${m.tons} t</td><td class="n">${m.cost}</td></tr>`).join(''));
 put('mounts',Object.entries(G.mounts).map(([k,m])=>`<tr><td>${m.name}</td><td>Makes the ${G.guns.find(g=>g.id===m.id).name} ${s1(m.saving,'ton')} lighter for ${KIND[k]}</td><td class="n">${m.cost}</td></tr>`).join(''));
 
-const FROM={wasp:'Any scout wreck',hammer:'Any heavy wreck',comet:'Any missile mech wreck',crown:'The Warlord'},NOTE={needle:'Weak inside 8 m',arc:'Each hit delays the enemy’s next shot by 0.55 s',fang:'40% more damage from behind',crown:'Goes through front armor',comet:'Flies over rocks',tempest:'Flies over rocks','':'What you start with'};
+const FROM={wasp:'Any scout wreck',hammer:'Any heavy wreck',comet:'Any missile mech wreck',crown:'The Warlord or Big Bite'},NOTE={needle:'Weak inside 8 m',arc:'Each hit delays the enemy’s next shot by 0.55 s',fang:'40% more damage from behind',crown:'Goes through front armor',comet:'Flies over rocks',tempest:'Flies over rocks','':'What you start with'};
+const ALSO={needle:' or Landfall',viper:' or Long Shadow',arc:' or Cold Kilns'};
 const hot=v=>v>=100?'<b style="color:var(--hot)">100</b>':v;
 put('gunlist',['kite','bull','pike'].map(k=>{const f=G.frames[G.pilots.find(p=>p.id===k).kind],l=G.guns.filter(g=>g.pilot===k).sort((a,b)=>a.dps-b.dps);
- return `<h3>${NAME[k]}, up to ${f.capacity} t</h3><table class="stack"><thead><tr><th>Gun</th><th>Damage</th><th>Burst heat</th><th>Reach</th><th>Weight</th><th>Where to get it</th></tr></thead><tbody>${l.map(g=>`<tr><td><span class="g">${g.id?mini(g.id):mini(k)}<span>${g.name}<small>${NOTE[g.id]||''}</small></span></span></td><td>${bar(g.dps,17.1,n(g.dps,1))}</td><td class="n">${hot(g.burst)}, or ${hot(g.cooled)} with a Radiator</td><td class="n">${n(g.range)} m</td><td class="n">${g.tons} t</td><td>${g.id===''?'':FROM[g.id]||`${g.site}, within ${n(g.limit)} s`}</td></tr>`).join('')}</tbody></table>`}).join(''));
-put('pay',G.contracts.slice(0,6).map(c=>`<tr><td>${c.name}</td><td class="n">${c.pay}</td><td class="n">${c.bonus}</td><td>${c.condition.replace(' · Retreats',', retreats').replace('flank or rear','side or rear').replace(/(\d)s\b/,'$1 seconds')}</td></tr>`).join(''));
+ return `<h3>${NAME[k]}, up to ${f.capacity} t</h3><table class="stack"><thead><tr><th>Gun</th><th>Damage</th><th>Burst heat</th><th>Reach</th><th>Weight</th><th>Where to get it</th></tr></thead><tbody>${l.map(g=>`<tr><td><span class="g">${g.id?mini(g.id):mini(k)}<span>${g.name}<small>${NOTE[g.id]||''}</small></span></span></td><td>${bar(g.dps,17.1,n(g.dps,1))}</td><td class="n">${hot(g.burst)}, or ${hot(g.cooled)} with a Radiator</td><td class="n">${n(g.range)} m</td><td class="n">${g.tons} t</td><td>${g.id===''?'':FROM[g.id]||`${g.site}${ALSO[g.id]||''}, within ${n(g.limit)} s`}</td></tr>`).join('')}</tbody></table>`}).join(''));
+put('pay',Object.values(P).flatMap(p=>p.sites.map(s=>({name:s.name,...p.patrols[0][s.id]}))).map(c=>`<tr><td>${c.name}</td><td class="n">${c.pay}</td><td class="n">${c.bonus}</td><td>${c.condition.replace(' · Retreats',', retreats').replace('flank or rear','side or rear').replace(/(\d)s\b/,'$1 seconds')}</td></tr>`).join(''));
 put('grow',G.growth.map((g,i)=>`<div><span><i style="--v:${g.hull/1.9}">${g.hull}</i><i style="--v:${g.damage/1.9}">${g.damage}</i></span>Patrol ${i+1}</div>`).join(''));
 document.querySelectorAll('.stack').forEach(t=>{const h=[...t.tHead.rows[0].cells];[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{c.dataset.l=h[i].textContent}))});
 }

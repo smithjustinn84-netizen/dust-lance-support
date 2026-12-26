@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dust Lance: a mech strategy game for iPhone and iPad</title>
-<meta name="description" content="Lead three mechs through short tactical fights. Pause to plan, sprint around the armor and fight your way across Kestrel Basin.">
+<meta name="description" content="Lead three mechs through quick tactical fights. Pause to plan, sprint around the armor and fight your way across a desert basin and a frozen moon.">
 <meta name="theme-color" content="#1c0d18">
 <meta property="og:title" content="Dust Lance">
-<meta property="og:description" content="Lead three mechs through short tactical fights. Pause to plan, sprint around the armor and fight your way across Kestrel Basin.">
+<meta property="og:description" content="Lead three mechs through quick tactical fights. Pause to plan, sprint around the armor and fight your way across a desert basin and a frozen moon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smithjustinn84-netizen.github.io/dust-lance-support/">
 <meta property="og:image" content="https://smithjustinn84-netizen.github.io/dust-lance-support/img/share.jpg">
@@ -16,7 +16,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -57,6 +57,7 @@
     <h2 id="fight">Pause whenever you like</h2>
     <p>This is a real fight at Switchback. Kite sprints up the right side while Bull takes the hits, then finishes the missile mech from behind.</p>
     <p>In the game, pause to give all three pilots orders. Resume to send them out together. <a href="guide/#first">Try the opening move</a>.</p>
+    <p>Pilots also have abilities you can aim yourself: Kite’s Ripsaw, Bull’s Harpoon and Pike’s Longshot. And you bring one of your own, such as an airstrike or an energy shield.</p>
     <p>Where you hit from matters as much as what you shoot.</p>
     <ul class="hits" aria-label="Damage by angle">
       <li>Front <span style="--n:1">1×</span></li>
@@ -98,7 +99,7 @@
 </section>
 
 <section class="story" aria-labelledby="story">
-  <img src="img/phone-story.webp" alt="Cal on the radio: Nothing’s come through in ninety days. No water. No mail. Folks are drinking the radiators." width="412" height="435" loading="lazy">
+  <img src="img/phone-story.webp" alt="Cal on the radio: Nothing’s come through in ninety days. No water. No mail. Folks are drinking the radiators." width="824" height="872" loading="lazy">
   <div class="story-words">
     <h2 id="story">Somebody shut the pass</h2>
     <p>A freight company hires you to open it again. The Warlord holding it uses your old radio channel, and knows Idris by name.</p>
@@ -117,8 +118,10 @@
     <li><a href="img/shot-02-flank.webp"><img src="img/shot-02-flank.webp" alt="Get behind the armor: planning Kite’s route for a rear shot on a convoy" width="640" height="1391" loading="lazy"></a></li>
     <li><a href="img/shot-03-boss.webp"><img src="img/shot-03-boss.webp" alt="Bring down the Warlord: its front armor blocks 82% of damage" width="640" height="1391" loading="lazy"></a></li>
     <li><a href="img/shot-04-plan.webp"><img src="img/shot-04-plan.webp" alt="Pause, plan, strike: orders queued for all three mechs at Salt Kilns" width="640" height="1391" loading="lazy"></a></li>
-    <li><a href="img/shot-05-bay.webp"><img src="img/shot-05-bay.webp" alt="Build your loadout: swapping guns and modules in the refit bay" width="640" height="1391" loading="lazy"></a></li>
-    <li><a href="img/shot-06-map.webp"><img src="img/shot-06-map.webp" alt="Choose your road: the map of Kestrel Basin" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-05-ability.webp"><img src="img/shot-05-ability.webp" alt="Line them up, let go: Pike’s Longshot, a violet beam across Relay Ridge" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-06-bay.webp"><img src="img/shot-06-bay.webp" alt="Build your loadout: swapping guns and modules in the refit bay" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-07-map.webp"><img src="img/shot-07-map.webp" alt="Choose your road: the map of Kestrel Basin" width="640" height="1391" loading="lazy"></a></li>
+    <li><a href="img/shot-08-lantern.webp"><img src="img/shot-08-lantern.webp" alt="Fly to Lantern: the Engineers dodge rockets on a frozen moon" width="640" height="1391" loading="lazy"></a></li>
   </ul>
 </section>
 
@@ -134,14 +137,22 @@
 
 <section class="basin" aria-labelledby="basin">
   <h2 id="basin">Two roads to Iron Gate</h2>
-  <p>Six battlefields, each with its own job to do. The road you pick first changes the last fight. <a href="guide/#sites">See tactics for each battlefield</a>.</p>
+  <p>Six contracts, and each one takes you across three battlefields. Mule patches everybody up on the way. The road you pick first changes the last fight. <a href="guide/#sites">See where enemies stand on every battlefield</a>.</p>
   <ul class="road">
     <li class="whole"><img src="img/site0.webp" alt="" loading="lazy"><div><h3>Switchback</h3><p>Break the blockade and get the company moving.</p></div></li>
     <li><img src="img/site1.webp" alt="" loading="lazy"><div><h3>Relay Ridge</h3><p>Split the lance to hold two relays. Go here first and the Gate’s artillery fires less often.</p></div></li>
-    <li><img src="img/site2.webp" alt="" loading="lazy"><div><h3>The Long Cut</h3><p>Defend Mule, your crawler, from a siege battery. Go here first and the Gate loses its scout wave.</p></div></li>
+    <li><img src="img/site2.webp" alt="" loading="lazy"><div><h3>The Long Cut</h3><p>Defend Mule, your crawler, from a siege battery. Go here first and the Warlord’s escort is one scout short.</p></div></li>
     <li><img src="img/site3.webp" alt="" loading="lazy"><div><h3>Salt Kilns</h3><p>Hunt down two jammers across the brine.</p></div></li>
     <li><img src="img/site4.webp" alt="" loading="lazy"><div><h3>Red Divide</h3><p>Stop both fuel haulers before either one gets away.</p></div></li>
     <li class="whole"><img src="img/site5.webp" alt="" loading="lazy"><div><h3>Iron Gate</h3><p>Face the Warlord. Then head out on a tougher patrol with the same pilots, weapons and upgrades.</p></div></li>
+  </ul>
+  <h2 class="moon">Or fly to Lantern</h2>
+  <p>It’s a frozen moon where the sun never comes up. A second crew, the Engineers, fights here for the town of Wick, against machines you won’t meet in the basin. Your parts and gear come along, and Kestrel waits for you.</p>
+  <ul class="road">
+    <li class="whole"><img src="img/lantern0.webp" alt="" loading="lazy"><div><h3>Landfall</h3><p>Bring down the Manta that rains rockets on your landing site.</p></div></li>
+    <li><img src="img/lantern1.webp" alt="" loading="lazy"><div><h3>Long Shadow</h3><p>Charge two generators in the crystal fault, together or one each. Go here first and the boss’s saw slows down.</p></div></li>
+    <li><img src="img/lantern3.webp" alt="" loading="lazy"><div><h3>Cold Kilns</h3><p>Knock out two radio dishes at nearly the same moment, or the first one restarts.</p></div></li>
+    <li class="whole"><img src="img/lantern5.webp" alt="" loading="lazy"><div><h3>The Lamp</h3><p>Something with a lot of teeth wants to cut down the tower. It’s very polite about it.</p></div></li>
   </ul>
 </section>
 
@@ -159,7 +170,7 @@
       <ul>
         <li>what happened, and what you expected</li>
         <li>your device and iOS version</li>
-        <li>the battlefield you were on</li>
+        <li>the contract and battlefield you were on</li>
       </ul>
       <a class="button" href="https://github.com/smithjustinn84-netizen/dust-lance-support/issues/new">Report a problem</a>
       <p>Reports go to GitHub, which needs a free account. They’re public, so please leave out personal details. You can also <a href="https://github.com/smithjustinn84-netizen/dust-lance-support/issues">read earlier reports</a>.</p>
