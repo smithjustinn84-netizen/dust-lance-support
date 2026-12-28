@@ -11,6 +11,7 @@ const GAME = {
    "x": -8.2,
    "y": 32.0,
    "move": "sprint",
+   "control": "sprint",
    "ability": "ripsaw",
    "ultimate": "ghost",
    "skill": "Scan",
@@ -28,6 +29,7 @@ const GAME = {
    "x": 0.0,
    "y": 28.5,
    "move": "taunt",
+   "control": "taunt",
    "ability": "harpoon",
    "ultimate": "quake",
    "skill": "Guard",
@@ -45,6 +47,7 @@ const GAME = {
    "x": 8.2,
    "y": 33.2,
    "move": "jump",
+   "control": "jump",
    "ability": "longshot",
    "ultimate": "starfall",
    "skill": "Salvo",
@@ -184,6 +187,123 @@ const GAME = {
    "role": "Jammer",
    "beats": "-"
   },
+  "ramjaw": {
+   "hp": 330,
+   "speed": 3.0,
+   "range": 0.0,
+   "vision": 30.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Ramjaw",
+   "beats": "-"
+  },
+  "bellwing": {
+   "hp": 105,
+   "speed": 9.0,
+   "range": 0.0,
+   "vision": 30.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Bellwing",
+   "beats": "-"
+  },
+  "snareback": {
+   "hp": 150,
+   "speed": 0.0,
+   "range": 0.0,
+   "vision": 10.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Snareback",
+   "beats": "-"
+  },
+  "fan": {
+   "hp": 120,
+   "speed": 0.0,
+   "range": 0.0,
+   "vision": 30.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Throat fan",
+   "beats": "-"
+  },
+  "speaker": {
+   "hp": 125,
+   "speed": 0.0,
+   "range": 0.0,
+   "vision": 8.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Speaker",
+   "beats": "-"
+  },
+  "crack": {
+   "hp": 140,
+   "speed": 0.0,
+   "range": 0.0,
+   "vision": 0.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Cracked dam",
+   "beats": "-"
+  },
+  "tram": {
+   "hp": 330,
+   "speed": 1.9,
+   "range": 0.0,
+   "vision": 9.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Car Six",
+   "beats": "-"
+  },
+  "calf": {
+   "hp": 60,
+   "speed": 4.0,
+   "range": 0.0,
+   "vision": 0.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Calf",
+   "beats": "-"
+  },
+  "nell": {
+   "hp": 60,
+   "speed": 1.0,
+   "range": 0.0,
+   "vision": 0.0,
+   "cycle": 0.0,
+   "damage": 0.0,
+   "heat": 0.0,
+   "turn": 0.0,
+   "gun": "",
+   "role": "Nell",
+   "beats": "-"
+  },
   "hauler": {
    "hp": 210,
    "speed": 1.24,
@@ -320,7 +440,7 @@ const GAME = {
    "name": "Firelink",
    "short": "Range",
    "cost": 16,
-   "copy": "Adds 4 m of range and sight. Scan and Salvo recharge 25% faster.",
+   "copy": "Adds 4 m of range and sight. The automatic skill recharges 25% faster.",
    "requires": ""
   },
   {
@@ -346,7 +466,7 @@ const GAME = {
    "name": "Shield array",
    "short": "Shield",
    "cost": 32,
-   "copy": "Allies within 10 m take 20% less damage, 40% during Guard. Offline in service or shutdown.",
+   "copy": "Allies within 10 m take 20% less damage, 40% while braced. Offline in service or shutdown.",
    "requires": ""
   },
   {
@@ -360,7 +480,7 @@ const GAME = {
    "name": "Cluster shells",
    "short": "Splash",
    "cost": 30,
-   "copy": "Missiles only. Both Salvo rounds splash 35% damage within 11 m."
+   "copy": "Missiles only. Automatic shots splash 35% damage within 11 m."
   }
  ],
  "stock": {
@@ -625,6 +745,7 @@ const GAME = {
      "skill": "Scan",
      "move": "sprint",
      "cooldown": 13.0,
+     "maneuver": "",
      "ability": {
       "name": "Ripsaw",
       "text": "Flies out and back. Every enemy in its way is hit twice, the second time from behind.",
@@ -652,6 +773,7 @@ const GAME = {
      "skill": "Guard",
      "move": "taunt",
      "cooldown": 15.0,
+     "maneuver": "",
      "ability": {
       "name": "Harpoon",
       "text": "Drags the first mech it meets to Bull and holds it. Stops a hauler.",
@@ -679,6 +801,7 @@ const GAME = {
      "skill": "Salvo",
      "move": "jump",
      "cooldown": 13.0,
+     "maneuver": "",
      "ability": {
       "name": "Longshot",
       "text": "Goes through every enemy in the line. The farther away, the harder it hits.",
@@ -710,10 +833,11 @@ const GAME = {
      "kind": "scout",
      "role": "Scout",
      "color": "#b6e34a",
-     "brief": "Marks enemies through rock for Marlin. Fast enough to get behind the line.",
-     "skill": "Scan",
-     "move": "sprint",
+     "brief": "Cools the hottest pilot by 30 heat once they reach 35.",
+     "skill": "Coolant",
+     "move": "rescue",
      "cooldown": 13.0,
+     "maneuver": "Pull an ally to Heron’s spot as she backs up. Both repair 15% hull.",
      "ability": {
       "name": "Lifeline",
       "text": "A cable repairs the most damaged pilot, wherever they are.",
@@ -737,10 +861,11 @@ const GAME = {
      "kind": "heavy",
      "role": "Heavy",
      "color": "#7aa5ff",
-     "brief": "Draws fire and blocks 69% of damage. The Shield array extends protection to nearby allies.",
-     "skill": "Guard",
-     "move": "taunt",
+     "brief": "Braces for 3s under fire and guards nearby allies within 9 m for 2s.",
+     "skill": "Shelter",
+     "move": "anchor",
      "cooldown": 15.0,
+     "maneuver": "Winch to the first foe or rock. Brace and stun foes within 9 m.",
      "ability": {
       "name": "Magnet",
       "text": "Drags every enemy around in and holds them there.",
@@ -764,10 +889,11 @@ const GAME = {
      "kind": "siege",
      "role": "Siege",
      "color": "#ff8ec4",
-     "brief": "Fires over ridges at spotted targets. Keep at least 8 m away.",
-     "skill": "Salvo",
-     "move": "jump",
-     "cooldown": 13.0,
+     "brief": "At 8 m or more, marks a target for 4s, delays its gun by 1.5s and fires a heavy shot.",
+     "skill": "Jolt",
+     "move": "rearm",
+     "cooldown": 9.0,
+     "maneuver": "Swap places with an ally across any terrain. Both guns reload.",
      "ability": {
       "name": "Chain lightning",
       "text": "Jumps from enemy to enemy and delays their fire.",
@@ -786,6 +912,98 @@ const GAME = {
      "bonus": ""
     }
    ]
+  },
+  "wardens": {
+   "name": "Wardens",
+   "price": -1,
+   "pitch": "Three armed parade dinosaurs. One drop per contract. Equipping a recovered gun activates the pilot’s unique trait.",
+   "drops": 1,
+   "mechs": [
+    {
+     "model": "mica",
+     "name": "Mica",
+     "kind": "scout",
+     "role": "Scout",
+     "color": "#a8e63d",
+     "brief": "Marks the weakest enemy within 28 m for 7s and stalls its gun for 1s.",
+     "skill": "Quarry",
+     "move": "feint",
+     "cooldown": 13.0,
+     "maneuver": "Run out and back to bait beasts. Tap Return to break lock early.",
+     "ability": {
+      "name": "Tripwire",
+      "text": "Stuns and marks each enemy that crosses the wire. Lasts 4 seconds.",
+      "heat": 14.0,
+      "cooldown": 18.0
+     },
+     "ultimate": {
+      "name": "Pack hunt",
+      "text": "Marks every enemy for 8 seconds. The first three gun hits on each land an extra claw strike.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
+     "who": "Mica Solano",
+     "bio": "Learned to sprint in a mascot suit. Still waves at every camera.",
+     "quirk": "Quick study",
+     "bonus": "extra damage on side and rear hits"
+    },
+    {
+     "model": "bram",
+     "name": "Bram",
+     "kind": "heavy",
+     "role": "Heavy",
+     "color": "#ff9d45",
+     "brief": "Braces for 4s and stalls guns within 10 m for 1s. Face a charge to stop it.",
+     "skill": "Frill",
+     "move": "roar",
+     "cooldown": 15.0,
+     "maneuver": "Shove a line of enemies up to 12 m. Mark everyone Bram hits.",
+     "ability": {
+      "name": "Gore",
+      "text": "Shoves the first enemy away. Pin it against rock or the field edge for a second hit.",
+      "heat": 16.0,
+      "cooldown": 20.0
+     },
+     "ultimate": {
+      "name": "Backlash",
+      "text": "Braces and draws fire for 6 seconds. Shoots a barb back at each attacker up to once a second.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
+     "who": "Bram Adeyemi",
+     "bio": "Drove Car Six for nine years. Counts the passengers twice.",
+     "quirk": "Gatekeeper",
+     "bonus": "less frontal damage while holding ground"
+    },
+    {
+     "model": "sol",
+     "name": "Sol",
+     "kind": "siege",
+     "role": "Siege",
+     "color": "#8f8bff",
+     "brief": "Fires at two enemies at least 8 m away, or one heavier shot at a lone target.",
+     "skill": "Fork",
+     "move": "flare",
+     "cooldown": 13.0,
+     "maneuver": "Fire a lure and slide backward. Mark foes within 10 m for 6s.",
+     "ability": {
+      "name": "Dinner bell",
+      "text": "Lures wildlife to a group of enemies. Explodes there a second later.",
+      "heat": 22.0,
+      "cooldown": 24.0
+     },
+     "ultimate": {
+      "name": "Meltdown",
+      "text": "Targets the crew machine with the most hull. The bomb follows it for 2 seconds, then blasts the area.",
+      "heat": 50.0,
+      "cooldown": 110.0
+     },
+     "who": "Sol Marchetti",
+     "bio": "Built the park’s cooling system. Knows which shortcuts were signed off.",
+     "quirk": "Heat engineer",
+     "bonus": "less weapon heat"
+    }
+   ]
   }
  },
  "mercs": [
@@ -797,8 +1015,9 @@ const GAME = {
    "color": "#f2f5ff",
    "brief": "Slams into her target for heavy damage through any armor, shoves it back and holds its fire. She has no Guard, and stays put while she holds a position.",
    "skill": "Charge",
-   "move": "jump",
+   "move": "slam",
    "cooldown": 11.0,
+   "maneuver": "Vault over a moving foe. Hit and stun enemies within 6 m for 1s.",
    "ability": {
     "name": "Whirlwind",
     "text": "Spins into the nearest enemies and cuts everyone around her. She is braced until it ends.",
@@ -816,7 +1035,7 @@ const GAME = {
    "quirk": "Headstrong",
    "bonus": "extra Charge damage",
    "price": 100,
-   "pitch": "Trades Guard for Charge, and Taunt for jump jets. She runs down enemies 5 to 20 m away, hits through front armor, shoves them back and holds their fire. Her armor braces for 2.6 s, less than Bull’s Guard."
+   "pitch": "Charge runs down enemies 5 to 20 m away, hits through armor and shoves them back. Her brace lasts 2.6s. Aim Slam at a foe to vault behind it and stun the group."
   }
  ],
  "drops": [
@@ -998,6 +1217,13 @@ const GAME = {
    "icon": "salvo",
    "go": "Picking off the weak",
    "copy": "Each pilot finishes off the weakest enemy in range."
+  },
+  {
+   "id": "hold",
+   "name": "Hold",
+   "icon": "guard",
+   "go": "Waiting for your orders",
+   "copy": "Stay put and shoot what comes in range. Nobody moves until you say so, except to repair."
   }
  ],
  "growth": [
@@ -1010,20 +1236,20 @@ const GAME = {
    "damage": 108
   },
   {
-   "hull": 135,
+   "hull": 134,
    "damage": 116
   },
   {
-   "hull": 152,
+   "hull": 151,
    "damage": 123
   },
   {
-   "hull": 170,
+   "hull": 168,
    "damage": 130
   },
   {
-   "hull": 187,
-   "damage": 137
+   "hull": 185,
+   "damage": 136
   }
  ],
  "planets": {
@@ -1122,7 +1348,7 @@ const GAME = {
         "type": "clear",
         "mark": "",
         "goal": "Break the blockade",
-        "hint": "Double-tap an enemy: Kite flanks it.",
+        "hint": "Double-tap the heavy: Kite flanks it.",
         "mortar": 0.0,
         "rings": 0,
         "either": false,
@@ -1185,14 +1411,25 @@ const GAME = {
           "heavy",
           47.0,
           42.2
-         ],
-         [
-          "scout",
-          82.9,
-          25.8
          ]
         ],
-        "waves": [],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            24.3
+           ],
+           [
+            "heavy",
+            71.0,
+            19.8
+           ]
+          ]
+         }
+        ],
         "pushes": [],
         "crate": false,
         "picture": "kestrel-0-1"
@@ -1424,7 +1661,7 @@ const GAME = {
         "area": "The Long Cut",
         "type": "defend",
         "mark": "",
-        "goal": "Protect the crawler",
+        "goal": "Protect Mule",
         "hint": "Protect Mule · Siege drops at 11s.",
         "mortar": 0.0,
         "rings": 0,
@@ -2149,14 +2386,25 @@ const GAME = {
           "heavy",
           53.0,
           42.2
-         ],
-         [
-          "scout",
-          17.1,
-          25.8
          ]
         ],
-        "waves": [],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            17.1,
+            24.3
+           ],
+           [
+            "heavy",
+            29.0,
+            19.8
+           ]
+          ]
+         }
+        ],
         "pushes": [],
         "crate": false,
         "picture": "kestrel-6-1"
@@ -2388,7 +2636,7 @@ const GAME = {
         "area": "The Long Cut",
         "type": "defend",
         "mark": "",
-        "goal": "Protect the crawler",
+        "goal": "Protect Mule",
         "hint": "Protect Mule · Siege drops at 11s.",
         "mortar": 0.0,
         "rings": 0,
@@ -3113,14 +3361,25 @@ const GAME = {
           "heavy",
           47.0,
           42.2
-         ],
-         [
-          "scout",
-          82.9,
-          25.8
          ]
         ],
-        "waves": [],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            82.9,
+            24.3
+           ],
+           [
+            "heavy",
+            71.0,
+            19.8
+           ]
+          ]
+         }
+        ],
         "pushes": [],
         "crate": false,
         "picture": "kestrel-0-1"
@@ -3352,7 +3611,7 @@ const GAME = {
         "area": "The Long Cut",
         "type": "defend",
         "mark": "",
-        "goal": "Protect the crawler",
+        "goal": "Protect Mule",
         "hint": "Protect Mule · Siege drops at 11s.",
         "mortar": 0.0,
         "rings": 0,
@@ -3467,7 +3726,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-2-1"
+        "picture": "kestrel-14-1"
        },
        {
         "area": "Back slope",
@@ -3504,7 +3763,7 @@ const GAME = {
         "waves": [],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-2-2"
+        "picture": "kestrel-14-2"
        }
       ]
      },
@@ -3618,7 +3877,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-3-1"
+        "picture": "kestrel-15-1"
        },
        {
         "area": "Salt pan",
@@ -3655,7 +3914,7 @@ const GAME = {
         "waves": [],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-3-2"
+        "picture": "kestrel-15-2"
        }
       ]
      },
@@ -3778,7 +4037,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-4-1"
+        "picture": "kestrel-16-1"
        },
        {
         "area": "Spillway",
@@ -3831,7 +4090,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-4-2"
+        "picture": "kestrel-16-2"
        }
       ]
      },
@@ -3891,7 +4150,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-5-0"
+        "picture": "kestrel-17-0"
        },
        {
         "area": "Gate lock",
@@ -3939,7 +4198,7 @@ const GAME = {
         ],
         "pushes": [],
         "crate": false,
-        "picture": "kestrel-5-1"
+        "picture": "kestrel-17-1"
        },
        {
         "area": "Iron Gate",
@@ -5253,6 +5512,2024 @@ const GAME = {
         "pushes": [],
         "crate": false,
         "picture": "lantern-11-2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "thorn": {
+   "name": "Thorn",
+   "map": "Thorn Safari Park",
+   "sites": [
+    {
+     "id": 0,
+     "name": "Drumroot",
+     "x": 50.0,
+     "y": 87.0,
+     "effect": "Field drops cost 1 part less"
+    },
+    {
+     "id": 1,
+     "name": "Spillway",
+     "x": 23.0,
+     "y": 63.0,
+     "effect": "Kite scans for 8s instead of 5s"
+    },
+    {
+     "id": 2,
+     "name": "Trophy Lodge",
+     "x": 77.0,
+     "y": 62.0,
+     "effect": "Sprint recharges in 7s instead of 11s"
+    },
+    {
+     "id": 3,
+     "name": "Glass Fen",
+     "x": 52.0,
+     "y": 40.0,
+     "effect": "Sprint costs 10 heat instead of 20"
+    },
+    {
+     "id": 5,
+     "name": "Nursery",
+     "x": 47.0,
+     "y": 13.0,
+     "effect": "Break through to the next patrol"
+    }
+   ],
+   "links": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "advantage": [
+    "",
+    "The dam is still yours to keep or break",
+    "One stampede in the pens"
+   ],
+   "patrols": [
+    {
+     "0": {
+      "pay": 14,
+      "bonus": 5,
+      "condition": "Under 90s with no ejections",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Ticket booths",
+        "type": "winch",
+        "mark": "",
+        "goal": "Free the gate winch",
+        "hint": "Tap Mica, then drag Feint to the gold ring.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 5.0,
+        "enemies": [
+         [
+          "heavy",
+          51.8,
+          40.1
+         ],
+         [
+          "scout",
+          23.1,
+          35.3
+         ],
+         [
+          "siege",
+          71.6,
+          24.3
+         ],
+         [
+          "ramjaw",
+          53.0,
+          24.6
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            30.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-0-0"
+       },
+       {
+        "area": "Wallow Road",
+        "type": "clear",
+        "mark": "",
+        "goal": "Open the road",
+        "hint": "Splash a puddle and keep the crew between you.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          30.2,
+          32.6
+         ],
+         [
+          "scout",
+          75.7,
+          33.2
+         ],
+         [
+          "siege",
+          63.8,
+          22.8
+         ],
+         [
+          "ramjaw",
+          14.1,
+          26.7
+         ],
+         [
+          "ramjaw",
+          85.3,
+          25.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 13.0,
+          "foes": [
+           [
+            "heavy",
+            84.1,
+            21.9
+           ],
+           [
+            "scout",
+            13.5,
+            47.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-0-1"
+       },
+       {
+        "area": "Tow road",
+        "type": "convoy",
+        "mark": "",
+        "goal": "Stop both tugs",
+        "hint": "Shell the tug. The Ramjaw does the rest.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          51.2,
+          35.3
+         ],
+         [
+          "scout",
+          24.3,
+          39.8
+         ],
+         [
+          "hauler",
+          16.2,
+          19.1
+         ],
+         [
+          "ramjaw",
+          51.8,
+          24.9
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "heavy",
+            76.9,
+            30.8
+           ],
+           [
+            "scout",
+            17.1,
+            22.8
+           ],
+           [
+            "hauler",
+            83.8,
+            19.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-0-2"
+       }
+      ]
+     },
+     "1": {
+      "pay": 16,
+      "bonus": 5,
+      "condition": "Cross in under 65s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "The crest",
+        "type": "dam",
+        "mark": "",
+        "goal": "Get across the dam",
+        "hint": "Hold the sluice, or crack the dam for good.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 12.0,
+        "enemies": [
+         [
+          "heavy",
+          38.0,
+          34.7
+         ],
+         [
+          "scout",
+          67.4,
+          35.6
+         ],
+         [
+          "siege",
+          45.8,
+          23.1
+         ],
+         [
+          "crack",
+          15.3,
+          35.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            33.2
+           ],
+           [
+            "heavy",
+            75.7,
+            21.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-1-0"
+       },
+       {
+        "area": "West bank",
+        "type": "clear",
+        "mark": "",
+        "goal": "Clear the bank",
+        "hint": "Flank the missile walker on the bank.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          51.8,
+          39.2
+         ],
+         [
+          "scout",
+          23.1,
+          32.3
+         ],
+         [
+          "siege",
+          76.9,
+          23.4
+         ],
+         [
+          "ramjaw",
+          27.2,
+          23.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            34.7
+           ],
+           [
+            "scout",
+            13.5,
+            25.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-1-1"
+       },
+       {
+        "area": "Announcements",
+        "type": "crane",
+        "mark": "",
+        "goal": "Silence both speakers",
+        "hint": "Shoot a speaker down. Stand on the box.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 4.0,
+        "enemies": [
+         [
+          "heavy",
+          57.2,
+          33.5
+         ],
+         [
+          "scout",
+          21.3,
+          36.8
+         ],
+         [
+          "siege",
+          65.0,
+          22.8
+         ],
+         [
+          "speaker",
+          29.6,
+          32.0
+         ],
+         [
+          "speaker",
+          72.2,
+          30.3
+         ],
+         [
+          "bellwing",
+          18.3,
+          24.0
+         ],
+         [
+          "ramjaw",
+          84.7,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 6.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            28.8
+           ],
+           [
+            "heavy",
+            86.5,
+            43.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-1-2"
+       }
+      ]
+     },
+     "2": {
+      "pay": 18,
+      "bonus": 5,
+      "condition": "Leave the lodge in under 65s",
+      "gun": {
+       "id": "e4",
+       "gun": "tempest",
+       "limit": 25.0
+      },
+      "fields": [
+       {
+        "area": "Hostile Takeover",
+        "type": "stampede",
+        "mark": "",
+        "goal": "Clear the lodge lawn",
+        "hint": "Pick a drum lane. Three beats, then run.",
+        "mortar": 0.0,
+        "rings": 3,
+        "either": false,
+        "duration": 1.6,
+        "enemies": [
+         [
+          "heavy",
+          23.7,
+          35.6
+         ],
+         [
+          "scout",
+          51.2,
+          36.2
+         ],
+         [
+          "heavy",
+          75.1,
+          37.4
+         ],
+         [
+          "scout",
+          79.3,
+          27.3
+         ],
+         [
+          "siege",
+          50.0,
+          23.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "scout",
+            14.1,
+            28.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-2-0"
+       },
+       {
+        "area": "The pens",
+        "type": "clear",
+        "mark": "",
+        "goal": "Clear the pens",
+        "hint": "Stay in pairs near the hedges.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          60.2,
+          30.3
+         ],
+         [
+          "scout",
+          19.5,
+          36.8
+         ],
+         [
+          "siege",
+          45.2,
+          22.8
+         ],
+         [
+          "snareback",
+          71.0,
+          42.5
+         ],
+         [
+          "snareback",
+          29.0,
+          41.3
+         ],
+         [
+          "ramjaw",
+          84.7,
+          23.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            30.3
+           ],
+           [
+            "heavy",
+            17.1,
+            21.9
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-2-1"
+       },
+       {
+        "area": "The maze",
+        "type": "hunt",
+        "mark": "siege",
+        "goal": "Find both launchers",
+        "hint": "Go in pairs. Cut the tongues.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "siege",
+          31.4,
+          23.7
+         ],
+         [
+          "siege",
+          74.6,
+          23.7
+         ],
+         [
+          "heavy",
+          53.0,
+          37.4
+         ],
+         [
+          "snareback",
+          17.7,
+          39.5
+         ],
+         [
+          "snareback",
+          66.2,
+          39.5
+         ],
+         [
+          "snareback",
+          42.8,
+          27.9
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            48.2
+           ],
+           [
+            "scout",
+            86.5,
+            29.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 2.0,
+          "lull": 3.0,
+          "foes": [
+           [
+            "heavy",
+            52.4,
+            23.1
+           ],
+           [
+            "ramjaw",
+            86.5,
+            42.2
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "thorn-2-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 18,
+      "bonus": 6,
+      "condition": "No ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Car Six",
+        "type": "crank",
+        "mark": "",
+        "goal": "Crank the tram down",
+        "hint": "Hold the crank. Cut the speaker.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 12.0,
+        "enemies": [
+         [
+          "scout",
+          73.4,
+          29.7
+         ],
+         [
+          "heavy",
+          43.4,
+          31.1
+         ],
+         [
+          "speaker",
+          63.2,
+          31.7
+         ],
+         [
+          "bellwing",
+          23.1,
+          24.3
+         ],
+         [
+          "bellwing",
+          78.1,
+          23.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "siege",
+            24.3,
+            21.3
+           ],
+           [
+            "scout",
+            86.5,
+            43.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-3-0"
+       },
+       {
+        "area": "Shelter road",
+        "type": "escort",
+        "mark": "",
+        "goal": "Bring the car to shelter",
+        "hint": "Clear the road. Stand by a stalled car.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          53.0,
+          37.1
+         ],
+         [
+          "scout",
+          16.5,
+          29.4
+         ],
+         [
+          "scout",
+          81.7,
+          35.6
+         ],
+         [
+          "ramjaw",
+          85.3,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "siege",
+            38.0,
+            21.9
+           ]
+          ]
+         },
+         {
+          "at": 14.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            48.2
+           ],
+           [
+            "scout",
+            13.5,
+            43.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-3-1"
+       },
+       {
+        "area": "Boardwalk",
+        "type": "jam",
+        "mark": "",
+        "goal": "Break both masts",
+        "hint": "Break both masts, then hold for the last push.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          51.8,
+          38.0
+         ],
+         [
+          "jammer",
+          21.3,
+          28.8
+         ],
+         [
+          "jammer",
+          79.3,
+          31.7
+         ],
+         [
+          "siege",
+          50.6,
+          22.8
+         ],
+         [
+          "bellwing",
+          87.1,
+          51.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            41.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [
+         {
+          "at": 2.0,
+          "lull": 6.0,
+          "foes": [
+           [
+            "heavy",
+            51.2,
+            22.8
+           ],
+           [
+            "scout",
+            13.5,
+            34.7
+           ]
+          ]
+         }
+        ],
+        "crate": false,
+        "picture": "thorn-3-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 22,
+      "bonus": 8,
+      "condition": "No ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "The Choir",
+        "type": "pad",
+        "mark": "",
+        "goal": "Clear the shuttle pad",
+        "hint": "Break two fans side by side, or hold the ridge.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 20.0,
+        "enemies": [
+         [
+          "heavy",
+          46.4,
+          42.5
+         ],
+         [
+          "scout",
+          78.7,
+          45.2
+         ],
+         [
+          "fan",
+          23.7,
+          34.7
+         ],
+         [
+          "fan",
+          35.0,
+          28.5
+         ],
+         [
+          "fan",
+          50.0,
+          25.8
+         ],
+         [
+          "fan",
+          65.0,
+          28.5
+         ],
+         [
+          "fan",
+          76.3,
+          34.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 11.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            46.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-5-0"
+       },
+       {
+        "area": "Second verse",
+        "type": "pad",
+        "mark": "",
+        "goal": "Send her under again",
+        "hint": "Put a fan between you and the Ramjaw.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 16.0,
+        "enemies": [
+         [
+          "heavy",
+          57.8,
+          31.1
+         ],
+         [
+          "scout",
+          84.7,
+          40.7
+         ],
+         [
+          "fan",
+          76.3,
+          33.2
+         ],
+         [
+          "fan",
+          65.0,
+          39.5
+         ],
+         [
+          "fan",
+          50.0,
+          42.2
+         ],
+         [
+          "fan",
+          35.0,
+          39.5
+         ],
+         [
+          "fan",
+          23.7,
+          33.2
+         ],
+         [
+          "ramjaw",
+          47.0,
+          34.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            38.6
+           ],
+           [
+            "siege",
+            57.2,
+            22.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-5-1"
+       },
+       {
+        "area": "Thirteen",
+        "type": "seat",
+        "mark": "",
+        "goal": "Get Nell aboard",
+        "hint": "Hold the plate, or lead them past two lamps.",
+        "mortar": 0.0,
+        "rings": 3,
+        "either": false,
+        "duration": 11.0,
+        "enemies": [
+         [
+          "heavy",
+          50.6,
+          35.6
+         ],
+         [
+          "scout",
+          76.9,
+          36.2
+         ],
+         [
+          "siege",
+          69.2,
+          22.8
+         ],
+         [
+          "ramjaw",
+          32.0,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            37.7
+           ]
+          ]
+         },
+         {
+          "at": 17.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            52.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-5-2"
+       }
+      ]
+     }
+    },
+    {
+     "0": {
+      "pay": 16,
+      "bonus": 8,
+      "condition": "No ejections",
+      "gun": {
+       "id": "e2",
+       "gun": "needle",
+       "limit": 12.0
+      },
+      "fields": [
+       {
+        "area": "Runway",
+        "type": "crane",
+        "mark": "",
+        "goal": "Silence both speakers",
+        "hint": "Shoot a speaker down. Stand on the box.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 2.0,
+        "enemies": [
+         [
+          "heavy",
+          40.4,
+          37.1
+         ],
+         [
+          "scout",
+          76.9,
+          40.1
+         ],
+         [
+          "siege",
+          60.8,
+          22.8
+         ],
+         [
+          "speaker",
+          26.6,
+          32.6
+         ],
+         [
+          "speaker",
+          70.4,
+          32.9
+         ],
+         [
+          "ramjaw",
+          15.3,
+          24.3
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "scout",
+            84.7,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-6-0"
+       },
+       {
+        "area": "First steps",
+        "type": "parade",
+        "mark": "",
+        "goal": "Lead the calves",
+        "hint": "Send one to the bell. Clear its way.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          54.2,
+          35.3
+         ],
+         [
+          "scout",
+          18.3,
+          37.1
+         ],
+         [
+          "siege",
+          60.2,
+          24.3
+         ],
+         [
+          "ramjaw",
+          85.3,
+          42.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            30.3
+           ],
+           [
+            "scout",
+            13.5,
+            27.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-6-1"
+       },
+       {
+        "area": "Her garden",
+        "type": "parade",
+        "mark": "",
+        "goal": "Past the queen",
+        "hint": "Lead the calves. She is covering you.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          45.8,
+          38.0
+         ],
+         [
+          "heavy",
+          56.0,
+          29.4
+         ],
+         [
+          "scout",
+          72.2,
+          35.3
+         ],
+         [
+          "siege",
+          32.0,
+          23.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            44.6
+           ],
+           [
+            "scout",
+            86.5,
+            45.8
+           ]
+          ]
+         },
+         {
+          "at": 16.0,
+          "foes": [
+           [
+            "heavy",
+            70.4,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-6-2"
+       }
+      ]
+     },
+     "1": {
+      "pay": 16,
+      "bonus": 5,
+      "condition": "Cross in under 65s",
+      "gun": {
+       "id": "e1",
+       "gun": "viper",
+       "limit": 10.0
+      },
+      "fields": [
+       {
+        "area": "Above the herd",
+        "type": "parade",
+        "mark": "",
+        "goal": "Take the west bank",
+        "hint": "One leads the herd. Two clear the bank.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          29.6,
+          35.3
+         ],
+         [
+          "scout",
+          76.3,
+          35.3
+         ],
+         [
+          "siege",
+          61.4,
+          23.4
+         ],
+         [
+          "bellwing",
+          53.0,
+          24.3
+         ],
+         [
+          "ramjaw",
+          85.3,
+          39.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "heavy",
+            15.3,
+            22.8
+           ],
+           [
+            "scout",
+            86.5,
+            44.6
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-7-0"
+       },
+       {
+        "area": "Crane’s escort",
+        "type": "hunt",
+        "mark": "heavy",
+        "goal": "Break both shields",
+        "hint": "Get both heavies hit from behind.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          35.0,
+          33.2
+         ],
+         [
+          "siege",
+          54.2,
+          23.7
+         ],
+         [
+          "heavy",
+          65.6,
+          34.7
+         ],
+         [
+          "scout",
+          85.3,
+          42.2
+         ],
+         [
+          "ramjaw",
+          14.7,
+          22.8
+         ],
+         [
+          "ramjaw",
+          85.3,
+          22.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            42.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-7-1"
+       },
+       {
+        "area": "The long tow",
+        "type": "convoy",
+        "mark": "",
+        "goal": "Stop both tugs",
+        "hint": "Shell the tug. The Ramjaw does the rest.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          52.4,
+          37.1
+         ],
+         [
+          "siege",
+          33.8,
+          24.3
+         ],
+         [
+          "hauler",
+          83.8,
+          19.1
+         ],
+         [
+          "scout",
+          75.1,
+          28.8
+         ],
+         [
+          "ramjaw",
+          48.8,
+          42.8
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "heavy",
+            23.7,
+            38.3
+           ],
+           [
+            "hauler",
+            16.2,
+            19.1
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-7-2"
+       }
+      ]
+     },
+     "2": {
+      "pay": 16,
+      "bonus": 5,
+      "condition": "Leave the lodge in under 65s",
+      "gun": {
+       "id": "e4",
+       "gun": "tempest",
+       "limit": 25.0
+      },
+      "fields": [
+       {
+        "area": "Last roll",
+        "type": "stampede",
+        "mark": "",
+        "goal": "Clear the salvage line",
+        "hint": "Pick a drum lane. Three beats, then run.",
+        "mortar": 0.0,
+        "rings": 3,
+        "either": false,
+        "duration": 1.6,
+        "enemies": [
+         [
+          "heavy",
+          50.0,
+          37.7
+         ],
+         [
+          "scout",
+          22.5,
+          34.7
+         ],
+         [
+          "heavy",
+          75.7,
+          35.3
+         ],
+         [
+          "siege",
+          24.9,
+          24.3
+         ],
+         [
+          "siege",
+          73.4,
+          23.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 12.0,
+          "foes": [
+           [
+            "scout",
+            85.9,
+            30.3
+           ],
+           [
+            "scout",
+            14.1,
+            40.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-8-0"
+       },
+       {
+        "area": "Lodge gate",
+        "type": "parade",
+        "mark": "",
+        "goal": "Lead the herd past the lodge",
+        "hint": "One leads. Two cut the tongues.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          60.2,
+          36.8
+         ],
+         [
+          "scout",
+          17.7,
+          37.7
+         ],
+         [
+          "siege",
+          44.0,
+          23.7
+         ],
+         [
+          "snareback",
+          78.7,
+          36.8
+         ],
+         [
+          "snareback",
+          33.8,
+          33.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            25.8
+           ],
+           [
+            "scout",
+            15.3,
+            22.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-8-1"
+       },
+       {
+        "area": "The buyer’s crane",
+        "type": "winch",
+        "mark": "",
+        "goal": "Take its battery",
+        "hint": "Get behind the middle heavy.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 5.0,
+        "enemies": [
+         [
+          "heavy",
+          50.6,
+          33.2
+         ],
+         [
+          "heavy",
+          30.2,
+          38.9
+         ],
+         [
+          "heavy",
+          69.2,
+          38.3
+         ],
+         [
+          "ramjaw",
+          51.2,
+          22.2
+         ],
+         [
+          "snareback",
+          83.5,
+          36.2
+         ]
+        ],
+        "waves": [
+         {
+          "at": 10.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            28.2
+           ],
+           [
+            "siege",
+            24.3,
+            22.5
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-8-2"
+       }
+      ]
+     },
+     "3": {
+      "pay": 16,
+      "bonus": 6,
+      "condition": "No ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "arc",
+       "limit": 17.0
+      },
+      "fields": [
+       {
+        "area": "Empty carriage",
+        "type": "crank",
+        "mark": "",
+        "goal": "Hang the bell on Car Six",
+        "hint": "Hold the crank. Step off the shadows.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 15.0,
+        "enemies": [
+         [
+          "heavy",
+          57.2,
+          31.7
+         ],
+         [
+          "scout",
+          24.9,
+          30.3
+         ],
+         [
+          "speaker",
+          38.0,
+          31.4
+         ],
+         [
+          "bellwing",
+          76.9,
+          24.3
+         ],
+         [
+          "bellwing",
+          21.9,
+          23.4
+         ],
+         [
+          "bellwing",
+          50.0,
+          21.9
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "siege",
+            75.1,
+            21.6
+           ],
+           [
+            "scout",
+            13.5,
+            44.3
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-9-0"
+       },
+       {
+        "area": "Under the wires",
+        "type": "parade",
+        "mark": "",
+        "goal": "Walk them under the car",
+        "hint": "Lead at a walk. Draw the charge elsewhere.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          51.2,
+          35.9
+         ],
+         [
+          "scout",
+          81.7,
+          38.0
+         ],
+         [
+          "siege",
+          36.2,
+          23.4
+         ],
+         [
+          "ramjaw",
+          14.1,
+          40.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            25.8
+           ],
+           [
+            "scout",
+            86.5,
+            45.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-9-1"
+       },
+       {
+        "area": "Southbound",
+        "type": "escort",
+        "mark": "",
+        "goal": "Drive the tired ones",
+        "hint": "Clear the road. Stand by a stalled car.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          46.4,
+          36.8
+         ],
+         [
+          "scout",
+          83.5,
+          27.6
+         ],
+         [
+          "scout",
+          17.1,
+          35.3
+         ],
+         [
+          "ramjaw",
+          14.7,
+          23.7
+         ],
+         [
+          "bellwing",
+          75.7,
+          23.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 7.0,
+          "foes": [
+           [
+            "siege",
+            62.0,
+            22.2
+           ]
+          ]
+         },
+         {
+          "at": 14.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            49.6
+           ],
+           [
+            "scout",
+            86.5,
+            46.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-9-2"
+       }
+      ]
+     },
+     "5": {
+      "pay": 16,
+      "bonus": 5,
+      "condition": "Under 90s with no ejections",
+      "gun": {
+       "id": "e0",
+       "gun": "crown",
+       "limit": 0.0
+      },
+      "fields": [
+       {
+        "area": "Sightings Guaranteed",
+        "type": "clear",
+        "mark": "",
+        "goal": "Break the gate guard",
+        "hint": "Same trick. Two shields.",
+        "mortar": 0.0,
+        "rings": 0,
+        "either": false,
+        "duration": 0.0,
+        "enemies": [
+         [
+          "heavy",
+          32.0,
+          37.1
+         ],
+         [
+          "siege",
+          50.0,
+          23.4
+         ],
+         [
+          "heavy",
+          68.0,
+          36.5
+         ],
+         [
+          "ramjaw",
+          31.4,
+          23.7
+         ],
+         [
+          "ramjaw",
+          69.2,
+          23.1
+         ]
+        ],
+        "waves": [
+         {
+          "at": 8.0,
+          "foes": [
+           [
+            "scout",
+            86.5,
+            43.7
+           ],
+           [
+            "scout",
+            13.5,
+            43.7
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-11-0"
+       },
+       {
+        "area": "The big ones",
+        "type": "stampede",
+        "mark": "",
+        "goal": "Clear the gate road",
+        "hint": "Three drums, three runs. Pick the crowded lane.",
+        "mortar": 0.0,
+        "rings": 3,
+        "either": false,
+        "duration": 1.6,
+        "enemies": [
+         [
+          "heavy",
+          24.3,
+          36.2
+         ],
+         [
+          "heavy",
+          50.6,
+          38.3
+         ],
+         [
+          "heavy",
+          76.3,
+          35.0
+         ],
+         [
+          "scout",
+          21.3,
+          28.8
+         ],
+         [
+          "scout",
+          53.6,
+          31.1
+         ],
+         [
+          "siege",
+          75.1,
+          23.7
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "heavy",
+            24.3,
+            30.3
+           ],
+           [
+            "scout",
+            75.7,
+            40.4
+           ]
+          ]
+         },
+         {
+          "at": 18.0,
+          "foes": [
+           [
+            "heavy",
+            51.2,
+            27.3
+           ],
+           [
+            "siege",
+            23.7,
+            22.8
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-11-1"
+       },
+       {
+        "area": "The turnstiles",
+        "type": "parade",
+        "mark": "",
+        "goal": "Walk them home",
+        "hint": "Lead them out. Lift the bar for the last.",
+        "mortar": 0.0,
+        "rings": 1,
+        "either": false,
+        "duration": 2.0,
+        "enemies": [
+         [
+          "heavy",
+          39.2,
+          30.8
+         ],
+         [
+          "scout",
+          62.0,
+          31.4
+         ],
+         [
+          "scout",
+          15.9,
+          36.2
+         ],
+         [
+          "ramjaw",
+          85.3,
+          31.4
+         ]
+        ],
+        "waves": [
+         {
+          "at": 9.0,
+          "foes": [
+           [
+            "siege",
+            82.3,
+            21.3
+           ],
+           [
+            "scout",
+            86.5,
+            46.7
+           ]
+          ]
+         },
+         {
+          "at": 20.0,
+          "foes": [
+           [
+            "scout",
+            13.5,
+            48.2
+           ]
+          ]
+         }
+        ],
+        "pushes": [],
+        "crate": false,
+        "picture": "thorn-11-2"
        }
       ]
      }
