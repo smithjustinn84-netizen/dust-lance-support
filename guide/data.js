@@ -1269,7 +1269,7 @@ const GAME = {
      "name": "Relay Ridge",
      "x": 24.0,
      "y": 63.0,
-     "effect": "Kite scans for 8s instead of 5s"
+     "effect": "Enemies stay marked 3s longer"
     },
     {
      "id": 2,
@@ -4270,7 +4270,7 @@ const GAME = {
      "name": "Long Shadow",
      "x": 76.0,
      "y": 51.0,
-     "effect": "Kite scans for 8s instead of 5s"
+     "effect": "Enemies stay marked 3s longer"
     },
     {
      "id": 3,
@@ -5534,7 +5534,7 @@ const GAME = {
      "name": "Spillway",
      "x": 23.0,
      "y": 63.0,
-     "effect": "Kite scans for 8s instead of 5s"
+     "effect": "Enemies stay marked 3s longer"
     },
     {
      "id": 2,
