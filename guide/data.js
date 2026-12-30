@@ -496,6 +496,20 @@ const GAME = {
    "cooled": 59
   },
   {
+   "pilot": "kite",
+   "id": "sawtooth",
+   "name": "Sawtooth",
+   "dps": 13.5714285714286,
+   "heat": 12.1428571428571,
+   "range": 18.0,
+   "tons": 3,
+   "text": "Saw blades · each bounces to a second enemy",
+   "site": "",
+   "limit": 0.0,
+   "burst": 97,
+   "cooled": 73
+  },
+  {
    "pilot": "bull",
    "id": "",
    "name": "Siege cannon",
@@ -580,6 +594,20 @@ const GAME = {
    "cooled": 100
   },
   {
+   "pilot": "bull",
+   "id": "sawtooth",
+   "name": "Sawtooth",
+   "dps": 13.5714285714286,
+   "heat": 12.1428571428571,
+   "range": 18.0,
+   "tons": 3,
+   "text": "Saw blades · each bounces to a second enemy",
+   "site": "",
+   "limit": 0.0,
+   "burst": 97,
+   "cooled": 73
+  },
+  {
    "pilot": "pike",
    "id": "",
    "name": "Mortar pods",
@@ -648,6 +676,20 @@ const GAME = {
    "limit": 17.0,
    "burst": 75,
    "cooled": 53
+  },
+  {
+   "pilot": "pike",
+   "id": "finale",
+   "name": "Finale rack",
+   "dps": 13.1428571428571,
+   "heat": 9.71428571428571,
+   "range": 27.0,
+   "tons": 5,
+   "text": "Fireworks · every hit splashes 35%",
+   "site": "",
+   "limit": 0.0,
+   "burst": 89,
+   "cooled": 65
   }
  ],
  "crews": {
@@ -916,7 +958,7 @@ const GAME = {
      },
      "ultimate": {
       "name": "Meltdown",
-      "text": "Targets the crew machine with the most hull. The bomb follows it for 2 seconds, then blasts the area.",
+      "text": "Targets the toughest enemy machine. The bomb follows it for 2 seconds, then blasts the area.",
       "heat": 50.0,
       "cooldown": 110.0
      },
@@ -4703,7 +4745,7 @@ const GAME = {
       "condition": "Lose no more than one support",
       "gun": {
        "id": "e0",
-       "gun": "crown",
+       "gun": "sawtooth",
        "limit": 0.0
       },
       "fields": [
@@ -5308,7 +5350,7 @@ const GAME = {
       "condition": "Lose no more than one support",
       "gun": {
        "id": "e0",
-       "gun": "crown",
+       "gun": "sawtooth",
        "limit": 0.0
       },
       "fields": [
@@ -5463,7 +5505,7 @@ const GAME = {
      "name": "Glass Fen",
      "x": 52.0,
      "y": 40.0,
-     "effect": "Sprint costs 10 heat instead of 20"
+     "effect": "Feint costs 10 heat instead of 20"
     },
     {
      "id": 5,
@@ -6013,7 +6055,7 @@ const GAME = {
       "condition": "No ejections",
       "gun": {
        "id": "e0",
-       "gun": "crown",
+       "gun": "finale",
        "limit": 0.0
       },
       "fields": [
@@ -6743,7 +6785,7 @@ const GAME = {
       "condition": "No ejections",
       "gun": {
        "id": "e0",
-       "gun": "crown",
+       "gun": "finale",
        "limit": 0.0
       },
       "fields": [
@@ -6953,7 +6995,7 @@ const GAME = {
    "range": 28.0
   },
   "warlord": {
-   "hp": 620,
+   "hp": 4340,
    "range": 20.0
   }
  }
